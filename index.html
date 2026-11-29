@@ -54,440 +54,101 @@
                     Привет! Я так рад тебя видеть! ❤️
                 </div>
 
-                <!-- ОЛЕНЁНОК (НОВЫЙ ДИЗАЙН) -->
+                <!-- ОЛЕНЁНОК (БЕМБИ, ПРОФИЛЬ) -->
                 <div class="deer-container" id="deer">
-                    <svg viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                    <svg id="babyDeer" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" style="width: 100%; max-width: 400px; height: auto; overflow: visible;">
                         <defs>
-                            <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1">
-                                <stop offset="0%" stop-color="#D9AE84"/>
-                                <stop offset="50%" stop-color="#BD885D"/>
-                                <stop offset="100%" stop-color="#966441"/>
+                            <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#E6B88A"/>
+                                <stop offset="100%" stop-color="#C48A62"/>
                             </linearGradient>
-
-                            <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#FFF1DE"/>
-                                <stop offset="100%" stop-color="#E8D0B1"/>
+                            <linearGradient id="lightFur" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#FFF5E6"/>
+                                <stop offset="100%" stop-color="#F0D9B5"/>
                             </linearGradient>
-
-                            <linearGradient id="earInner" x1="0" y1="0" x2="0.5" y2="1">
-                                <stop offset="0%" stop-color="#E7B8A7"/>
-                                <stop offset="100%" stop-color="#B77C69"/>
-                            </linearGradient>
-
-                            <radialGradient id="eye">
-                                <stop offset="0%" stop-color="#503628"/>
-                                <stop offset="100%" stop-color="#201713"/>
-                            </radialGradient>
-
-                            <radialGradient id="nose">
-                                <stop offset="0%" stop-color="#EBAFA3"/>
-                                <stop offset="100%" stop-color="#A8665C"/>
-                            </radialGradient>
-
-                            <filter id="grain">
-                                <feTurbulence
-                                        type="fractalNoise"
-                                        baseFrequency=".7"
-                                        numOctaves="3"
-                                        seed="5"
-                                        result="noise"
-                                />
-
-                                <feColorMatrix
-                                        in="noise"
-                                        type="saturate"
-                                        values="0"
-                                        result="mono"
-                                />
-
-                                <feComponentTransfer in="mono">
-                                    <feFuncA type="table" tableValues="0 .09"/>
-                                </feComponentTransfer>
-
-                                <feBlend in="SourceGraphic" in2="mono" mode="multiply"/>
-                            </filter>
-
-                            <style>
-                                .line {
-                                    stroke: #80563D;
-                                    stroke-width: 2.4;
-                                    stroke-linecap: round;
-                                    stroke-linejoin: round;
-                                }
-
-                                .softLine {
-                                    stroke: #A47755;
-                                    stroke-width: 1.7;
-                                    stroke-linecap: round;
-                                    stroke-linejoin: round;
-                                }
-                            </style>
                         </defs>
 
                         <!-- Тень -->
-                        <ellipse id="shadow" cx="195" cy="391" rx="88" ry="12"
-                                 fill="#77563F" opacity=".14"/>
+                        <ellipse cx="250" cy="460" rx="100" ry="12" fill="#8B5E3C" opacity="0.15"/>
 
-                        <!-- Корневой объект анимации -->
-                        <g id="rig">
+                        <!-- Задняя нога (дальняя) -->
+                        <path d="M195 330 L190 440 Q190 450 200 450 L210 450 Q215 450 215 440 L218 335" fill="#B07D56"/>
+                        <path d="M190 440 Q190 453 205 453 Q215 453 215 440" fill="#3E2723"/>
 
-                            <!-- Хвост -->
-                            <g id="tailPivot">
-                                <path
-                                        d="M265 253 Q296 246 312 223 Q320 211 307 205
-                                         Q294 215 276 220 Q264 227 265 253Z"
-                                        fill="url(#fur)" class="line"
-                                />
+                        <!-- Хвост -->
+                        <g id="tail" transform="translate(155, 290)">
+                            <ellipse cx="0" cy="0" rx="18" ry="22" fill="#C48A62" transform="rotate(-20)"/>
+                            <ellipse cx="-5" cy="-5" rx="10" ry="14" fill="#FFF5E6" transform="rotate(-20)"/>
+                        </g>
 
-                                <path
-                                        d="M298 214 Q310 207 312 216 Q308 229 296 229"
-                                        fill="#F2E0C8"
-                                />
+                        <!-- Тело -->
+                        <g id="body">
+                            <path d="M180 280 Q150 280 145 305 Q140 335 175 350 Q220 365 270 345 Q290 330 285 305 Q280 275 245 265 Z" fill="url(#fur)"/>
+
+                            <!-- Пятнышки -->
+                            <g fill="#FFF5E6" opacity="0.9">
+                                <ellipse cx="200" cy="290" rx="7" ry="9" transform="rotate(-10 200 290)"/>
+                                <ellipse cx="225" cy="285" rx="6" ry="8" transform="rotate(-5 225 285)"/>
+                                <ellipse cx="250" cy="290" rx="7" ry="9" transform="rotate(5 250 290)"/>
+                                <ellipse cx="215" cy="315" rx="6" ry="8"/>
+                                <ellipse cx="240" cy="310" rx="7" ry="9"/>
+                                <ellipse cx="265" cy="305" rx="6" ry="8"/>
+                                <ellipse cx="185" cy="315" rx="5" ry="7"/>
                             </g>
 
-                            <!-- Туловище -->
-                            <g id="bodyPivot">
+                            <!-- Животик -->
+                            <path d="M185 335 Q175 350 190 360 Q225 368 260 355 Q275 345 265 335 Q245 328 210 332 Z" fill="url(#lightFur)"/>
+                        </g>
 
-                                <path
-                                        id="bodyShape"
-                                        d="M117 230
-                                         Q98 246 103 279
-                                         Q106 310 133 332
-                                         Q166 352 207 343
-                                         Q244 337 260 305
-                                         Q274 276 257 246
-                                         Q239 222 208 216
-                                         Q174 205 144 217
-                                         Q127 220 117 230Z"
-                                        fill="url(#fur)" class="line"
-                                />
+                        <!-- Передняя нога (дальняя) -->
+                        <path d="M250 340 L245 440 Q245 450 255 450 L265 450 Q270 450 270 440 L273 345" fill="#B07D56"/>
+                        <path d="M245 440 Q245 453 260 453 Q270 453 270 440" fill="#3E2723"/>
 
-                                <!-- Живот -->
-                                <path
-                                        d="M137 257 Q127 288 145 322
-                                         Q164 340 187 337
-                                         Q209 332 218 315
-                                         Q213 283 192 260
-                                         Q168 246 137 257Z"
-                                        fill="url(#cream)"
-                                />
+                        <!-- Задняя нога (ближняя) -->
+                        <path d="M205 330 L200 445 Q200 457 213 457 L225 457 Q231 457 231 445 L234 335" fill="url(#fur)"/>
+                        <path d="M200 445 Q200 460 219 460 Q231 460 231 445" fill="#3E2723"/>
 
-                                <!-- Пятнышки -->
-                                <g id="spots" fill="#F7E5CB">
-                                    <ellipse cx="145" cy="235" rx="6" ry="8"/>
-                                    <ellipse cx="164" cy="230" rx="5" ry="7"/>
-                                    <ellipse cx="182" cy="235" rx="6" ry="8"/>
-                                    <ellipse cx="201" cy="239" rx="5" ry="8"/>
-                                    <ellipse cx="222" cy="247" rx="6" ry="9"/>
-                                    <ellipse cx="135" cy="255" rx="5" ry="8"/>
-                                    <ellipse cx="156" cy="253" rx="6" ry="8"/>
-                                    <ellipse cx="177" cy="254" rx="5" ry="7"/>
-                                    <ellipse cx="198" cy="260" rx="6" ry="8"/>
-                                    <ellipse cx="217" cy="265" rx="5" ry="7"/>
-                                    <ellipse cx="157" cy="273" rx="5" ry="7"/>
-                                    <ellipse cx="179" cy="275" rx="6" ry="8"/>
-                                    <ellipse cx="199" cy="282" rx="5" ry="7"/>
-                                </g>
+                        <!-- Передняя нога (ближняя) -->
+                        <path d="M260 340 L255 445 Q255 457 268 457 L280 457 Q286 457 286 445 L289 345" fill="url(#fur)"/>
+                        <path d="M255 445 Q255 460 274 460 Q286 460 286 445" fill="#3E2723"/>
 
+                        <!-- Шея -->
+                        <path d="M245 265 Q270 255 290 220 Q300 200 310 190 L330 215 Q320 245 295 280 Z" fill="url(#fur)"/>
+                        <path d="M265 265 Q285 260 300 230 L320 245 Q305 275 280 285 Z" fill="url(#lightFur)"/>
+
+                        <!-- Голова -->
+                        <g id="head">
+                            <!-- Ухо -->
+                            <g id="ear">
+                                <path d="M305 190 Q285 140 315 130 Q335 140 330 185" fill="#C48A62"/>
+                                <path d="M310 185 Q300 150 315 142 Q325 150 323 180" fill="#E8A598"/>
                             </g>
 
-                            <!-- Задние ноги -->
+                            <!-- Маленькие рожки -->
+                            <circle cx="320" cy="155" r="6" fill="#8D6E63"/>
+                            <circle cx="335" cy="160" r="5" fill="#8D6E63"/>
 
-                            <g id="hindLegs">
+                            <!-- Форма головы -->
+                            <path d="M315 190 Q345 180 365 200 Q375 220 365 240 Q345 260 315 250 Q295 240 290 220 Z" fill="url(#fur)"/>
 
-                                <g id="hindL" class="leg">
-                                    <g id="hindLUpper">
-                                        <path
-                                                d="M125 305 Q112 318 119 341
-                                                     L142 350 Q153 332 151 316Z"
-                                                fill="#B98258" class="line"
-                                        />
-                                    </g>
+                            <!-- Мордочка -->
+                            <path d="M345 210 Q370 210 375 225 Q370 245 345 245 Q325 245 320 230 Z" fill="url(#lightFur)"/>
 
-                                    <g id="hindLLower">
-                                        <path
-                                                d="M138 342 Q132 355 135 373
-                                                     L148 373 Q150 359 145 345Z"
-                                                fill="#C7956B" class="line"
-                                        />
-
-                                        <ellipse cx="142" cy="377" rx="12" ry="7"
-                                                 fill="#594032"/>
-                                    </g>
-                                </g>
-
-                                <g id="hindR" class="leg">
-                                    <g id="hindRUpper">
-                                        <path
-                                                d="M222 304 Q240 316 241 338
-                                                     L224 351 Q214 334 207 317Z"
-                                                fill="#B98258" class="line"
-                                        />
-                                    </g>
-
-                                    <g id="hindRLower">
-                                        <path
-                                                d="M228 342 Q233 355 225 373
-                                                     L238 373 Q242 359 236 344Z"
-                                                fill="#C7956B" class="line"
-                                        />
-
-                                        <ellipse cx="231" cy="377" rx="12" ry="7"
-                                                 fill="#594032"/>
-                                    </g>
-                                </g>
-
+                            <!-- Глаз -->
+                            <g id="eye">
+                                <ellipse cx="340" cy="210" rx="8" ry="10" fill="#3E2723"/>
+                                <circle cx="343" cy="206" r="3" fill="#FFFFFF"/>
+                                <circle cx="337" cy="214" r="1.8" fill="#FFFFFF"/>
                             </g>
 
-                            <!-- Передние ноги -->
+                            <!-- Нос -->
+                            <ellipse cx="368" cy="225" rx="6" ry="4.5" fill="#5D4037"/>
 
-                            <g id="frontLegs">
+                            <!-- Рот -->
+                            <path id="mouth" d="M360 235 Q367 240 373 235" stroke="#5D4037" stroke-width="1.8" fill="none" stroke-linecap="round"/>
 
-                                <g id="frontL" class="leg">
-                                    <g id="frontLUpper">
-                                        <path
-                                                d="M157 308 Q149 329 153 348
-                                                     L169 350 Q173 330 173 314Z"
-                                                fill="#C18B60" class="line"
-                                        />
-                                    </g>
-
-                                    <g id="frontLLower">
-                                        <path
-                                                d="M160 345 Q154 360 155 373
-                                                     L168 373 Q170 359 166 345Z"
-                                                fill="#D4A77F" class="line"
-                                        />
-
-                                        <ellipse cx="162" cy="377" rx="12" ry="7"
-                                                 fill="#594032"/>
-                                    </g>
-                                </g>
-
-                                <g id="frontR" class="leg">
-                                    <g id="frontRUpper">
-                                        <path
-                                                d="M195 310 Q200 331 198 348
-                                                     L214 350 Q214 331 216 314Z"
-                                                fill="#C18B60" class="line"
-                                        />
-                                    </g>
-
-                                    <g id="frontRLower">
-                                        <path
-                                                d="M205 345 Q198 360 200 373
-                                                     L213 373 Q214 359 211 345Z"
-                                                fill="#D4A77F" class="line"
-                                        />
-
-                                        <ellipse cx="206" cy="377" rx="12" ry="7"
-                                                 fill="#594032"/>
-                                    </g>
-                                </g>
-
-                            </g>
-
-                            <!-- Шея -->
-                            <g id="neckPivot">
-                                <path
-                                        d="M145 226 Q132 194 138 167
-                                         Q151 149 175 155
-                                         Q193 175 190 205
-                                         Q181 230 172 246Z"
-                                        fill="url(#fur)" class="line"
-                                />
-
-                                <path
-                                        d="M149 177 Q140 201 151 226
-                                         Q159 239 169 239
-                                         Q179 220 179 198
-                                         Q174 180 149 177Z"
-                                        fill="url(#cream)"
-                                />
-                            </g>
-
-                            <!-- Голова -->
-                            <g id="headPivot">
-
-                                <!-- Уши -->
-                                <g id="earL">
-                                    <path
-                                            d="M138 108 Q110 60 105 27
-                                               Q104 18 115 24 Q146 48 160 94
-                                               Q153 109 138 108Z"
-                                            fill="#BC865B" class="line"
-                                    />
-
-                                    <path
-                                            d="M133 94 Q116 56 113 37
-                                               Q134 58 147 91Z"
-                                            fill="url(#earInner)"
-                                    />
-                                </g>
-
-                                <g id="earR">
-                                    <path
-                                            d="M193 100 Q214 45 235 30
-                                               Q242 24 240 39 Q236 80 218 112
-                                               Q202 115 193 100Z"
-                                            fill="#BC865B" class="line"
-                                    />
-
-                                    <path
-                                            d="M204 97 Q220 58 231 43
-                                               Q228 76 215 102Z"
-                                            fill="url(#earInner)"
-                                    />
-                                </g>
-
-                                <!-- Рожки -->
-                                <g id="antlers">
-                                    <path
-                                            d="M153 82 Q150 61 139 52
-                                               M145 63 Q132 65 127 54
-                                               M145 68 Q154 60 157 52"
-                                            fill="none" stroke="#79553C"
-                                            stroke-width="5" stroke-linecap="round"
-                                    />
-
-                                    <path
-                                            d="M185 82 Q192 61 203 52
-                                               M195 63 Q207 65 212 54
-                                               M195 68 Q185 60 183 52"
-                                            fill="none" stroke="#79553C"
-                                            stroke-width="5" stroke-linecap="round"
-                                    />
-                                </g>
-
-                                <!-- Лицо -->
-                                <path
-                                        id="headShape"
-                                        d="M127 100 Q120 120 126 148
-                                         Q133 169 151 181 Q165 194 183 181
-                                         Q207 167 215 142 Q223 114 207 97
-                                         Q187 79 160 83 Q139 86 127 100Z"
-                                        fill="url(#fur)" class="line"
-                                />
-
-                                <!-- Светлая зона лба -->
-                                <path
-                                        d="M151 94 Q165 87 178 94
-                                         Q190 106 187 120
-                                         Q176 127 162 122
-                                         Q151 111 151 94Z"
-                                        fill="#E8C8A8" opacity=".5"
-                                />
-
-                                <!-- Щёчки -->
-                                <ellipse cx="137" cy="155" rx="15" ry="12"
-                                         fill="#E6A59A" opacity=".28"/>
-
-                                <ellipse cx="195" cy="154" rx="15" ry="12"
-                                         fill="#E6A59A" opacity=".28"/>
-
-                                <!-- Мордочка -->
-                                <path
-                                        d="M137 142 Q125 151 119 162
-                                         Q117 174 132 178 Q147 182 160 173
-                                         Q168 165 166 151 Q156 143 137 142Z"
-                                        fill="url(#cream)" class="softLine"
-                                />
-
-                                <path
-                                        d="M164 151 Q179 143 195 151
-                                         Q205 160 201 173 Q192 183 177 179
-                                         Q165 173 164 151Z"
-                                        fill="url(#cream)" class="softLine"
-                                />
-
-                                <!-- Брови -->
-                                <g id="brows">
-                                    <path id="browL"
-                                          d="M137 111 Q147 105 156 111"
-                                          fill="none" stroke="#80563D"
-                                          stroke-width="2.5" stroke-linecap="round"/>
-
-                                    <path id="browR"
-                                          d="M181 111 Q191 105 200 111"
-                                          fill="none" stroke="#80563D"
-                                          stroke-width="2.5" stroke-linecap="round"/>
-                                </g>
-
-                                <!-- Глаза -->
-                                <g id="eyeL">
-                                    <ellipse cx="148" cy="127" rx="9" ry="13"
-                                             fill="url(#eye)"/>
-
-                                    <ellipse cx="151" cy="123" rx="3.3" ry="4.3"
-                                             fill="#FFF8EC"/>
-
-                                    <ellipse cx="144" cy="132" rx="1.8" ry="2.2"
-                                             fill="#FFF8EC"/>
-                                </g>
-
-                                <g id="eyeR">
-                                    <ellipse cx="190" cy="127" rx="9" ry="13"
-                                             fill="url(#eye)"/>
-
-                                    <ellipse cx="193" cy="123" rx="3.3" ry="4.3"
-                                             fill="#FFF8EC"/>
-
-                                    <ellipse cx="186" cy="132" rx="1.8" ry="2.2"
-                                             fill="#FFF8EC"/>
-                                </g>
-
-                                <!-- Веки -->
-                                <g id="lidL">
-                                    <path
-                                            d="M138 114 Q148 106 158 114
-                                               L158 135 Q148 140 138 135Z"
-                                            fill="#C28C62"
-                                    />
-                                </g>
-
-                                <g id="lidR">
-                                    <path
-                                            d="M180 114 Q190 106 200 114
-                                               L200 135 Q190 140 180 135Z"
-                                            fill="#C28C62"
-                                    />
-                                </g>
-
-                                <!-- Ресницы -->
-                                <g id="lashes" fill="none"
-                                   stroke="#694736" stroke-width="2"
-                                   stroke-linecap="round">
-
-                                    <path d="M139 119 L134 115"/>
-                                    <path d="M142 115 L139 110"/>
-                                    <path d="M197 119 L202 115"/>
-                                    <path d="M194 115 L197 110"/>
-                                </g>
-
-                                <!-- Нос -->
-                                <path
-                                        id="nose"
-                                        d="M158 164 Q168 157 178 164
-                                         Q180 170 174 175 Q166 178 160 173
-                                         Q155 170 158 164Z"
-                                        fill="url(#nose)" class="softLine"
-                                />
-
-                                <ellipse cx="164" cy="165" rx="3" ry="2"
-                                         fill="#F8DDD4" opacity=".65"/>
-
-                                <!-- Рот -->
-                                <g id="mouth">
-                                    <path
-                                            d="M168 176 Q168 182 163 184
-                                               M168 176 Q174 182 180 181"
-                                            fill="none" stroke="#78513F"
-                                            stroke-width="1.7" stroke-linecap="round"
-                                    />
-                                </g>
-
-                            </g>
-
+                            <!-- Щёчка -->
+                            <ellipse cx="330" cy="225" rx="8" ry="5" fill="#E8A598" opacity="0.4"/>
                         </g>
                     </svg>
 
