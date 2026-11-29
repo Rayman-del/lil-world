@@ -120,4 +120,165 @@
                             <circle cx="123" cy="101" r="4" fill="#ffffff"/>
                             <!-- Маленькие блики -->
                             <circle cx="77" cy="112" r="1.8" fill="#ffffff"/>
-                            <circle cx="117" cy="112
+                            <circle cx="117" cy="112" r="1.8" fill="#ffffff"/>
+                            <!-- Реснички -->
+                            <path d="M 65 98 L 62 94" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M 68 95 L 66 91" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M 135 98 L 138 94" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M 132 95 L 134 91" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Счастливые глаза (дуги-улыбки) -->
+                        <g class="deer-eyes deer-eyes-happy">
+                            <path d="M 66 108 Q 78 95 90 108" stroke="#2d1810" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            <path d="M 110 108 Q 122 95 134 108" stroke="#2d1810" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Грустные глаза -->
+                        <g class="deer-eyes deer-eyes-sad">
+                            <ellipse cx="78" cy="108" rx="13" ry="14" fill="#ffffff"/>
+                            <ellipse cx="122" cy="108" rx="13" ry="14" fill="#ffffff"/>
+                            <ellipse cx="80" cy="110" rx="8" ry="10" fill="#2d1810"/>
+                            <ellipse cx="120" cy="110" rx="8" ry="10" fill="#2d1810"/>
+                            <circle cx="82" cy="105" r="3" fill="#ffffff"/>
+                            <circle cx="122" cy="105" r="3" fill="#ffffff"/>
+                            <!-- Грустные бровки -->
+                            <path d="M 66 95 Q 78 100 90 93" stroke="#2d1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <path d="M 110 93 Q 122 100 134 95" stroke="#2d1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Носик -->
+                        <ellipse cx="100" cy="138" rx="7" ry="5" fill="#3d2817"/>
+                        <ellipse cx="98" cy="136" rx="2" ry="1.5" fill="#6b4a35" opacity="0.6"/>
+
+                        <!-- === РОТ === -->
+
+                        <!-- Спокойный рот -->
+                        <path class="deer-mouth deer-mouth-calm" d="M 92 150 Q 100 154 108 150" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                        <!-- Счастливый рот (широкая улыбка) -->
+                        <path class="deer-mouth deer-mouth-happy" d="M 88 148 Q 100 160 112 148" stroke="#3d2817" stroke-width="2.5" fill="#f4a8a8" stroke-linecap="round"/>
+
+                        <!-- Грустный рот -->
+                        <path class="deer-mouth deer-mouth-sad" d="M 92 155 Q 100 148 108 155" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                        <!-- Ягодка во рту (при кормлении) -->
+                        <g class="deer-berry">
+                            <circle cx="112" cy="152" r="7" fill="#e74c3c"/>
+                            <circle cx="110" cy="149" r="2.5" fill="#ff8780"/>
+                            <path d="M 112 145 L 114 141" stroke="#27ae60" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M 114 141 L 117 140" stroke="#27ae60" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+
+                    </svg>
+                    <div class="deer-name" id="deerName">Ваш оленёнок</div>
+                </div>
+
+                <div class="grass">🌿 🌱 🍃 🌾</div>
+
+            </div>
+
+            <div class="pet-card">
+                <h2 id="petGreeting">Привет! Я вас ждал.</h2>
+                <p>Ваш маленький лесной друг.</p>
+
+                <div class="pet-actions">
+                    <button onclick="petDeer()">♡ Погладить</button>
+                    <button onclick="feedDeer()">🌿 Покормить</button>
+                </div>
+
+                <p id="petMessage" class="pet-message">
+                    Оленёнок рад вас видеть.
+                </p>
+            </div>
+
+            <div class="rename-card">
+                <h3>Как назовём нашего друга?</h3>
+
+                <div class="rename-input">
+                    <input type="text" id="nameInput" placeholder="Имя оленёнка">
+                    <button onclick="renameDeer()">♡</button>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="page" id="relations">
+            <h2>Наши отношения ❤️</h2>
+            <p>Место для ваших ежедневных вопросов, глубоких тестов и совместных открытий.</p>
+            <div class="placeholder">Скоро здесь появятся ваши первые вопросы.</div>
+        </section>
+
+        <section class="page" id="memories">
+            <h2>Наши воспоминания 📖</h2>
+            <p>Маленькие события, которые хочется сохранить.</p>
+            <div class="placeholder">Здесь будет ваша общая книга воспоминаний.</div>
+        </section>
+
+        <section class="page" id="nature">
+            <h2>Наш маленький мир природы 🐦</h2>
+            <p>Наблюдения за птицами, фотографии и открытия.</p>
+            <div class="placeholder">Скоро здесь появится ваш природный дневник.</div>
+        </section>
+
+        <section class="page" id="shopping">
+            <h2>Наши покупки 🧺</h2>
+            <p>Всё, что вам хочется приобрести.</p>
+
+            <div class="shopping-list">
+                <button>🥑 Продукты</button>
+                <button>🎁 Виш-лист</button>
+                <button>🏠 Для дома</button>
+                <button>🚗 Для Марка II</button>
+                <button>🪴 Для растений</button>
+            </div>
+        </section>
+
+        <section class="page" id="garden">
+            <h2>Наш сад 🪴</h2>
+            <p>Здесь будут жить твои растения.</p>
+            <div class="placeholder">Каталог растений и календарь полива появятся здесь.</div>
+        </section>
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" onclick="showPage('home', this)">
+            <span>⌂</span>
+            <small>Дом</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('relations', this)">
+            <span>♡</span>
+            <small>Мы</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('memories', this)">
+            <span>▤</span>
+            <small>Память</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('nature', this)">
+            <span>♧</span>
+            <small>Природа</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('shopping', this)">
+            <span>▧</span>
+            <small>Покупки</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('garden', this)">
+            <span>❀</span>
+            <small>Сад</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
