@@ -417,3 +417,212 @@ input:focus-visible {
     outline: 2px solid #8da98d;
     outline-offset: 3px;
 }
+
+/* ==================================
+   ЗАКАТНЫЙ ПРИБРЕЖНЫЙ ПЕЙЗАЖ 🌅
+================================== */
+
+.deer-scene {
+    isolation: isolate;
+    background:
+        linear-gradient(
+            to bottom,
+            #f5cbb0 0%,
+            #f4d5b9 25%,
+            #e9cdb8 43%,
+            #b7cfc2 44%,
+            #8eafa1 62%,
+            #6f9582 100%
+        );
+}
+
+/* Мягкое свечение заката */
+
+.sun {
+    width: 82px;
+    height: 82px;
+    top: 35px;
+    right: 48px;
+    background: #ffe6ae;
+    box-shadow:
+        0 0 25px 12px rgba(255, 224, 169, 0.35),
+        0 0 65px 25px rgba(255, 211, 165, 0.2);
+    animation: sunsetGlow 5s ease-in-out infinite;
+}
+
+@keyframes sunsetGlow {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px 12px rgba(255, 224, 169, 0.35);
+    }
+    50% {
+        transform: scale(1.07);
+        box-shadow: 0 0 35px 18px rgba(255, 224, 169, 0.45);
+    }
+}
+
+/* Море */
+
+.sea {
+    bottom: 65px;
+    height: 90px;
+    background: linear-gradient(
+        to bottom,
+        #9fc5bd,
+        #83aaa1
+    );
+    overflow: hidden;
+}
+
+.wave {
+    border-top: 2px solid rgba(255, 255, 255, 0.48);
+    animation: waves 8s ease-in-out infinite alternate;
+}
+
+.wave-one {
+    top: 18px;
+}
+
+.wave-two {
+    top: 48px;
+    animation-duration: 11s;
+    animation-direction: alternate-reverse;
+}
+
+@keyframes waves {
+    from {
+        transform: translateX(-15%);
+    }
+    to {
+        transform: translateX(-45%);
+    }
+}
+
+/* Лёгкие облака */
+
+.deer-scene::before,
+.deer-scene::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 85px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 245, 225, 0.35);
+    filter: blur(7px);
+    animation: clouds 22s linear infinite alternate;
+}
+
+.deer-scene::before {
+    top: 75px;
+    left: 20px;
+}
+
+.deer-scene::after {
+    top: 115px;
+    left: 190px;
+    width: 65px;
+    animation-duration: 28s;
+}
+
+@keyframes clouds {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(90px);
+    }
+}
+
+/* ОЛЕНЁНОК ❤️ */
+
+.deer-container {
+    z-index: 4;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.deer-emoji {
+    display: inline-block;
+    font-size: 95px;
+    transform-origin: bottom center;
+    animation: breathing 3s ease-in-out infinite;
+    user-select: none;
+    cursor: pointer;
+}
+
+.deer-emoji.happy-hop {
+    animation: happyHop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes happyHop {
+    0% {
+        transform: translateY(0) rotate(0) scale(1);
+    }
+    25% {
+        transform: translateY(-35px) rotate(-5deg) scale(1.08);
+    }
+    50% {
+        transform: translateY(0) rotate(4deg) scale(0.94);
+    }
+    75% {
+        transform: translateY(-14px) rotate(-3deg) scale(1.04);
+    }
+    100% {
+        transform: translateY(0) rotate(0) scale(1);
+    }
+}
+
+/* Покачивание травы */
+
+.grass {
+    z-index: 5;
+    transform-origin: bottom center;
+    animation: grassSway 4s ease-in-out infinite alternate;
+}
+
+@keyframes grassSway {
+    from {
+        transform: rotate(-1deg);
+    }
+    to {
+        transform: rotate(1deg);
+    }
+}
+
+/* Кнопки */
+
+.pet-actions button,
+.rename-input button,
+.shopping-list button {
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.pet-actions button:hover,
+.rename-input button:hover,
+.shopping-list button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid #8da98d;
+    outline-offset: 3px;
+}
+
+/* Уважение к настройке уменьшения движения */
+
+@media (prefers-reduced-motion: reduce) {
+    .sun,
+    .wave,
+    .deer-scene::before,
+    .deer-scene::after,
+    .grass,
+    .deer-emoji {
+        animation: none !important;
+    }
+}
