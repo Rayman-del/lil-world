@@ -4,17 +4,8 @@
    Интерактивность сайта
 ================================== */
 
-// Элементы сайта
-const deer = document.getElementById('deer');
-const deerName = document.getElementById('deerName');
-const petGreeting = document.getElementById('petGreeting');
-const petMessage = document.getElementById('petMessage');
-const nameInput = document.getElementById('nameInput');
-
-// Ключ для сохранения имени
 const STORAGE_KEY = 'littleWorldDeerName';
 
-// Сообщения оленёнка
 const petMessages = [
     'Как приятно! ❤️',
     'Я так рад, что вы здесь!',
@@ -31,10 +22,71 @@ const feedMessages = [
     'Какой заботливый у меня дом!'
 ];
 
-// Получение случайного сообщения
 function randomMessage(messages) {
-    const index = Math.floor(Math.random() * messages.length);
-    return messages[index];
+    return messages[Math.floor(Math.random() * messages.length)];
+}
+
+// Находим элементы страницы
+function getDeerElements() {
+    return {
+        deer: document.querySelector('#deer'),
+        emoji: document.querySelector('.deer-emoji'),
+        deerName: document.querySelector('#deerName'),
+        petGreeting: document.querySelector('#petGreeting'),
+        petMessage: document.querySelector('#petMessage'),
+        nameInput: document.querySelector('#nameInput')
+    };
+}
+
+// ==================================
+// АНИМАЦИЯ ОЛЕНЁНКА
+// ==================================
+
+function animateDeer() {
+    const emoji = document.querySelector('.deer-emoji');
+
+    if (!emoji) {
+        console.warn('Не найден элемент .deer-emoji');
+        return;
+    }
+
+    // Удаляем класс, чтобы повторное нажатие
+    // тоже запускало анимацию с самого начала
+    emoji.classList.remove('happy-hop');
+
+    void emoji.offsetWidth;
+
+    emoji.classList.add('happy-hop');
+
+    emoji.addEventListener('animationend', () => {
+        emoji.classList.remove('happy-hop');
+    }, { once: true });
+}
+
+// ==================================
+// ПОГЛАЖИВАНИЕ
+// ==================================
+
+function petDeer() {
+    const { petGreeting, petMessage } = getDeerElements();
+
+    if (petGreeting) petGreeting.textContent = 'Как приятно! ❤️';
+    if (petMessage) petMessage.textContent = randomMessage(petMessages);
+
+    animateDeer();
+}
+
+// ==================================
+// КОРМЛЕНИЕ
+// ==================================
+
+function feedDeer() {
+    const { petGreeting, petMessage } = getDeerElements();
+
+    if (petGreeting) petGreeting.textContent = 'Ммм, вкусно! 🌿';
+    if (petMessage) petMessage.textContent = randomMessage(feedMessages);
+
+    animateDeer();
 }
 
 // ==================================
@@ -42,15 +94,19 @@ function randomMessage(messages) {
 // ==================================
 
 function renameDeer() {
+    const { nameInput, deerName, petGreeting, petMessage } = getDeerElements();
+
+    if (!nameInput || !deerName) return;
+
     const newName = nameInput.value.trim();
 
     if (!newName) {
-        petMessage.textContent = 'Придумайте мне имя ❤️';
+        if (petMessage) petMessage.textContent = 'Придумайте мне имя ❤️';
         return;
     }
 
     if (newName.length > 20) {
-        petMessage.textContent = 'Имя должно быть не длиннее 20 символов.';
+        if (petMessage) petMessage.textContent = 'Имя должно быть не длиннее 20 символов.';
         return;
     }
 
@@ -63,47 +119,10 @@ function renameDeer() {
         console.warn('Не удалось сохранить имя:', error);
     }
 
-    petGreeting.textContent = `Привет! Я ${newName}!`;
-    petMessage.textContent = 'Мне очень нравится моё новое имя! ❤️';
-}
-
-// ==================================
-// ПОГЛАЖИВАНИЕ
-// ==================================
-
-function petDeer() {
-    petGreeting.textContent = 'Как приятно! ❤️';
-    petMessage.textContent = randomMessage(petMessages);
+    if (petGreeting) petGreeting.textContent = `Привет! Я ${newName}!`;
+    if (petMessage) petMessage.textContent = 'Мне очень нравится моё новое имя! ❤️';
 
     animateDeer();
-}
-
-// ==================================
-// КОРМЛЕНИЕ
-// ==================================
-
-function feedDeer() {
-    petGreeting.textContent = 'Ммм, вкусно! 🌿';
-    petMessage.textContent = randomMessage(feedMessages);
-
-    animateDeer();
-}
-
-// ==================================
-// АНИМАЦИЯ ОЛЕНЁНКА
-// ==================================
-
-function animateDeer() {
-    const emoji = deer.querySelector('.deer-emoji');
-
-    if (!emoji) return;
-
-    emoji.classList.remove('happy-hop');
-
-    // Перезапуск анимации
-    void emoji.offsetWidth;
-
-    emoji.classList.add('happy-hop');
 }
 
 // ==================================
@@ -113,28 +132,16 @@ function animateDeer() {
 function showPage(pageId, button) {
     const pages = document.querySelectorAll('.page');
     const navItems = document.querySelectorAll('.nav-item');
-
     const targetPage = document.getElementById(pageId);
 
     if (!targetPage) return;
 
-    // Скрываем все страницы
-    pages.forEach(page => {
-        page.classList.remove('active');
-    });
-
-    // Показываем выбранную
+    pages.forEach(page => page.classList.remove('active'));
     targetPage.classList.add('active');
 
-    // Сбрасываем активное меню
-    navItems.forEach(item => {
-        item.classList.remove('active');
-    });
+    navItems.forEach(item => item.classList.remove('active'));
 
-    // Подсвечиваем выбранную кнопку
-    if (button) {
-        button.classList.add('active');
-    }
+    if (button) button.classList.add('active');
 
     window.scrollTo({
         top: 0,
@@ -143,16 +150,20 @@ function showPage(pageId, button) {
 }
 
 // ==================================
-// СОХРАНЕНИЕ И ВОССТАНОВЛЕНИЕ
+// ЗАГРУЗКА СОХРАНЁННОГО ИМЕНИ
 // ==================================
 
 function loadDeerName() {
+    const { deerName, petGreeting } = getDeerElements();
+
+    if (!deerName) return;
+
     try {
         const savedName = localStorage.getItem(STORAGE_KEY);
 
         if (savedName) {
             deerName.textContent = savedName;
-            petGreeting.textContent = `Привет! Я ${savedName}!`;
+            if (petGreeting) petGreeting.textContent = `Привет! Я ${savedName}!`;
         }
     } catch (error) {
         console.warn('Не удалось загрузить имя:', error);
@@ -160,24 +171,35 @@ function loadDeerName() {
 }
 
 // ==================================
-// ЗАПУСК САЙТА
+// ЗАПУСК
 // ==================================
 
 document.addEventListener('DOMContentLoaded', () => {
-
-    // Загружаем сохранённое имя
     loadDeerName();
 
-    // Возможность погладить оленёнка нажатием на него
-    deer.addEventListener('click', petDeer);
+    const { deer, emoji, nameInput } = getDeerElements();
 
-    // Переименование нажатием Enter
-    nameInput.addEventListener('keydown', event => {
-        if (event.key === 'Enter') {
-            renameDeer();
-        }
-    });
+    // Нажатие на оленёнка
+    const clickTarget = deer || emoji;
+
+    if (clickTarget) {
+        clickTarget.addEventListener('click', petDeer);
+    }
+
+    // Enter в поле имени
+    if (nameInput) {
+        nameInput.addEventListener('keydown', event => {
+            if (event.key === 'Enter') {
+                renameDeer();
+            }
+        });
+    }
 
     console.log('Наш маленький мир загружен! 🌿');
-
 });
+
+// Делаем функции доступными для onclick в HTML
+window.petDeer = petDeer;
+window.feedDeer = feedDeer;
+window.renameDeer = renameDeer;
+window.showPage = showPage;
