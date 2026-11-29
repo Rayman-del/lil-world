@@ -28,6 +28,7 @@ function randomMessage(messages) {
 function getDeerElements() {
     return {
         deer: document.querySelector('#deer'),
+        babyDeer: document.querySelector('#babyDeer'),
         deerName: document.querySelector('#deerName'),
         petGreeting: document.querySelector('#petGreeting'),
         petMessage: document.querySelector('#petMessage'),
@@ -43,117 +44,119 @@ let bubbleTimer = null;
 
 function showDeerBubble(message) {
     const bubble = document.getElementById('deerBubble');
-
     if (!bubble) return;
 
     bubble.textContent = message;
     bubble.classList.add('visible');
 
     clearTimeout(bubbleTimer);
-
     bubbleTimer = setTimeout(() => {
         bubble.classList.remove('visible');
     }, 4500);
 }
 
 // ==================================
-// УПРАВЛЕНИЕ ЭМОЦИЯМИ ❤️
+// УПРАВЛЕНИЕ НАСТРОЕНИЯМИ (НОВОЕ)
 // ==================================
 
-let emotionTimer = null;
+const deer = document.getElementById("babyDeer");
+const moods = ["happy", "sad", "curious", "sleepy", "surprised", "playful"];
+let currentMood = "idle";
 
-function resetDeerEmotion() {
-    const deer = document.getElementById('deer');
-    if (!deer) return;
-    deer.classList.remove('deer--happy', 'deer--sad', 'deer--eating');
-}
+function setMood(mood) {
+    // Удаляем все классы настроений
+    deer.classList.remove(...moods);
 
-function setDeerEmotion(emotion, duration = 3500) {
-    const deer = document.getElementById('deer');
-    if (!deer) return;
-
-    resetDeerEmotion();
-    deer.classList.add('deer--' + emotion);
-
-    clearTimeout(emotionTimer);
-    emotionTimer = setTimeout(() => {
-        resetDeerEmotion();
-    }, duration);
-}
-
-// ==================================
-// АНИМАЦИЯ ПРЫЖКА
-// ==================================
-
-function animateDeer() {
-    const deer = document.getElementById('deer');
-
-    if (!deer) {
-        console.warn('Не найден элемент #deer');
-        return;
+    if (mood !== "idle") {
+        deer.classList.add(mood);
     }
 
-    deer.classList.remove('deer--hop');
-    void deer.offsetWidth;
-    deer.classList.add('deer--hop');
-
-    deer.addEventListener('animationend', () => {
-        deer.classList.remove('deer--hop');
-    }, { once: true });
+    currentMood = mood;
 }
 
+// Реакция на нажатие (клик по оленю)
+if (deer) {
+    deer.addEventListener("click", () => {
+        const randomMood = moods[Math.floor(Math.random() * moods.length)];
+        setMood(randomMood);
+
+        // Показываем соответствующее сообщение
+        let msg = "";
+        if (randomMood === 'happy') msg = "Ура! ❤️";
+        else if (randomMood === 'sad') msg = "Не грусти... 🥺";
+        else if (randomMood === 'curious') msg = "Что это? 👀";
+        else if (randomMood === 'sleepy') msg = "Хочу спать... 😴";
+        else if (randomMood === 'surprised') msg = "Ого! 😲";
+        else if (randomMood === 'playful') msg = "Давай играть! 🌟";
+        
+        showDeerBubble(msg || "Привет! 🦌");
+
+        setTimeout(() => {
+            setMood("idle");
+        }, 2500);
+    });
+}
+
+// Автоматические движения
+function randomBehavior() {
+    if (currentMood !== "idle") return;
+
+    const random = Math.random();
+
+    if (random < 0.25) {
+        setMood("curious");
+        showDeerBubble("Интересно... 👀");
+    } else if (random < 0.45) {
+        setMood("playful");
+        showDeerBubble("Прыг-скок! 🌟");
+    } else if (random < 0.60) {
+        setMood("happy");
+        showDeerBubble("Мне хорошо! ❤️");
+    } else if (random < 0.75) {
+        setMood("sleepy");
+        showDeerBubble("Zzz... 😴");
+    }
+
+    setTimeout(() => {
+        if (currentMood !== "idle") {
+            setMood("idle");
+        }
+    }, 2500);
+}
+
+// Запускаем периодическое изменение поведения
+setInterval(randomBehavior, 7000);
+
 // ==================================
-// ПОГЛАЖИВАНИЕ
+// КНОПКИ (Погладить / Покормить)
 // ==================================
 
 function petDeer() {
     const { petGreeting, petMessage } = getDeerElements();
 
-    if (petGreeting) {
-        petGreeting.textContent = 'Как приятно! ❤️';
-    }
+    if (petGreeting) petGreeting.textContent = 'Как приятно! ❤️';
+    if (petMessage) petMessage.textContent = randomMessage(petMessages);
 
-    if (petMessage) {
-        petMessage.textContent = randomMessage(petMessages);
-    }
+    setMood("happy");
+    showDeerBubble("Мурр... то есть, блеять! ❤️");
 
-    setDeerEmotion('happy', 3500);
-    animateDeer();
-
-    showDeerBubble(randomMessage([
-        'Ой, щекотно! ❤️',
-        'Мне так нравится, когда ты рядом!',
-        'Погладь меня ещё немножко!',
-        'Ты мой любимый человек!',
-        'Хи-хи! Я очень рад!'
-    ]));
+    setTimeout(() => {
+        setMood("idle");
+    }, 2500);
 }
-
-// ==================================
-// КОРМЛЕНИЕ
-// ==================================
 
 function feedDeer() {
     const { petGreeting, petMessage } = getDeerElements();
 
-    if (petGreeting) {
-        petGreeting.textContent = 'Ммм, вкусно! 🌿';
-    }
+    if (petGreeting) petGreeting.textContent = 'Ммм, вкусно! 🌿';
+    if (petMessage) petMessage.textContent = randomMessage(feedMessages);
 
-    if (petMessage) {
-        petMessage.textContent = randomMessage(feedMessages);
-    }
+    setMood("happy");
+    showDeerBubble("Вкусняшка! 🍓");
 
-    setDeerEmotion('eating', 4000);
-    animateDeer();
-
-    showDeerBubble(randomMessage([
-        'Ммм! Как вкусно! 🍓',
-        'Спасибо за ягодки!',
-        'Можно мне ещё орешек?',
-        'Я так люблю твои угощения!',
-        'Теперь у меня много сил!'
-    ]));
+    setTimeout(() => {
+        setMood("idle");
+    }, 2500);
 }
 
 // ==================================
@@ -169,11 +172,17 @@ function renameDeer() {
 
     if (!newName) {
         if (petMessage) petMessage.textContent = 'Придумайте мне имя ❤️';
+        setMood("sad");
+        showDeerBubble("Я хочу имя... 🥺");
+        setTimeout(() => setMood("idle"), 2500);
         return;
     }
 
     if (newName.length > 20) {
         if (petMessage) petMessage.textContent = 'Имя должно быть не длиннее 20 символов.';
+        setMood("surprised");
+        showDeerBubble("Так долго? 😲");
+        setTimeout(() => setMood("idle"), 2500);
         return;
     }
 
@@ -189,10 +198,12 @@ function renameDeer() {
     if (petGreeting) petGreeting.textContent = `Привет! Я ${newName}!`;
     if (petMessage) petMessage.textContent = 'Мне очень нравится моё новое имя! ❤️';
 
-    setDeerEmotion('happy', 3500);
-    animateDeer();
-
+    setMood("happy");
     showDeerBubble(`Теперь меня зовут ${newName}! ❤️`);
+
+    setTimeout(() => {
+        setMood("idle");
+    }, 2500);
 }
 
 // ==================================
@@ -210,7 +221,6 @@ function showPage(pageId, button) {
     targetPage.classList.add('active');
 
     navItems.forEach(item => item.classList.remove('active'));
-
     if (button) button.classList.add('active');
 
     window.scrollTo({
@@ -225,12 +235,10 @@ function showPage(pageId, button) {
 
 function loadDeerName() {
     const { deerName, petGreeting } = getDeerElements();
-
     if (!deerName) return;
 
     try {
         const savedName = localStorage.getItem(STORAGE_KEY);
-
         if (savedName) {
             deerName.textContent = savedName;
             if (petGreeting) petGreeting.textContent = `Привет! Я ${savedName}!`;
@@ -252,6 +260,8 @@ function showWelcomeBubble() {
             'Я ждал тебя! 🦌',
             'Здравствуй, мой друг! ✨'
         ]));
+        setMood("happy");
+        setTimeout(() => setMood("idle"), 2500);
     }, 800);
 }
 
@@ -261,12 +271,8 @@ function showWelcomeBubble() {
 
 document.addEventListener('DOMContentLoaded', () => {
     loadDeerName();
-
-    const { deer, nameInput } = getDeerElements();
-
-    if (deer) {
-        deer.addEventListener('click', petDeer);
-    }
+    
+    const { nameInput } = getDeerElements();
 
     if (nameInput) {
         nameInput.addEventListener('keydown', event => {
