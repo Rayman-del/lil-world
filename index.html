@@ -51,13 +51,92 @@
                     <div class="wave wave-two"></div>
                 </div>
 
-                <!-- Диалог оленёнка (ДОБАВЛЕНО) -->
+                <!-- Диалог оленёнка -->
                 <div class="deer-bubble" id="deerBubble" aria-live="polite">
                     Привет! Я так рад тебя видеть! ❤️
                 </div>
 
+                <!-- Сам оленёнок (НОВЫЙ ПЕРСОНАЖ) -->
                 <div class="deer-container" id="deer">
-                    <div class="deer-emoji">🦌</div>
+                    <svg viewBox="0 0 200 260" class="deer-svg" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Тело -->
+                        <ellipse cx="100" cy="200" rx="55" ry="45" fill="#c89b6c"/>
+                        <!-- Пятнышки на теле -->
+                        <circle cx="75" cy="195" r="4" fill="#a87a4f" opacity="0.6"/>
+                        <circle cx="120" cy="210" r="5" fill="#a87a4f" opacity="0.6"/>
+                        <circle cx="90" cy="220" r="3" fill="#a87a4f" opacity="0.6"/>
+                        <circle cx="115" cy="190" r="3" fill="#a87a4f" opacity="0.5"/>
+
+                        <!-- Ножки -->
+                        <rect x="75" y="235" width="10" height="20" rx="5" fill="#a87a4f"/>
+                        <rect x="115" y="235" width="10" height="20" rx="5" fill="#a87a4f"/>
+
+                        <!-- Голова -->
+                        <circle cx="100" cy="110" r="55" fill="#d4a87a"/>
+
+                        <!-- Ушки -->
+                        <g class="deer-ears">
+                            <path class="deer-ear deer-ear-left" d="M 60 70 Q 50 40 70 55 Z" fill="#c89b6c"/>
+                            <path class="deer-ear deer-ear-right" d="M 140 70 Q 150 40 130 55 Z" fill="#c89b6c"/>
+                            <path d="M 62 65 Q 55 48 68 58 Z" fill="#f4c9a8"/>
+                            <path d="M 138 65 Q 145 48 132 58 Z" fill="#f4c9a8"/>
+                        </g>
+
+                        <!-- Пятнышки на голове -->
+                        <circle cx="75" cy="95" r="4" fill="#b8895c" opacity="0.5"/>
+                        <circle cx="125" cy="100" r="3" fill="#b8895c" opacity="0.5"/>
+
+                        <!-- Мордочка (светлая зона) -->
+                        <ellipse cx="100" cy="135" rx="28" ry="22" fill="#f4d9b8"/>
+
+                        <!-- Щёчки (румянец) -->
+                        <circle cx="70" cy="125" r="6" fill="#f4a8a8" opacity="0.4"/>
+                        <circle cx="130" cy="125" r="6" fill="#f4a8a8" opacity="0.4"/>
+
+                        <!-- Глаза обычные -->
+                        <g class="deer-eyes deer-eyes-normal">
+                            <circle cx="82" cy="105" r="8" fill="#3d2817"/>
+                            <circle cx="118" cy="105" r="8" fill="#3d2817"/>
+                            <circle cx="84" cy="102" r="2.5" fill="#fff"/>
+                            <circle cx="120" cy="102" r="2.5" fill="#fff"/>
+                        </g>
+
+                        <!-- Глаза счастливые (скрыты) -->
+                        <g class="deer-eyes deer-eyes-happy">
+                            <path d="M 74 105 Q 82 98 90 105" stroke="#3d2817" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M 110 105 Q 118 98 126 105" stroke="#3d2817" stroke-width="3" fill="none" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Глаза грустные (скрыты) -->
+                        <g class="deer-eyes deer-eyes-sad">
+                            <circle cx="82" cy="105" r="8" fill="#3d2817"/>
+                            <circle cx="118" cy="105" r="8" fill="#3d2817"/>
+                            <circle cx="84" cy="102" r="2.5" fill="#fff"/>
+                            <circle cx="120" cy="102" r="2.5" fill="#fff"/>
+                            <path d="M 74 95 Q 82 92 90 97" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            <path d="M 110 97 Q 118 92 126 95" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Нос -->
+                        <ellipse cx="100" cy="130" rx="6" ry="4" fill="#5c3a24"/>
+
+                        <!-- Рот спокойный -->
+                        <path class="deer-mouth deer-mouth-calm" d="M 92 142 Q 100 147 108 142" stroke="#5c3a24" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                        <!-- Рот счастливый -->
+                        <path class="deer-mouth deer-mouth-happy" d="M 88 140 Q 100 152 112 140" stroke="#5c3a24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+                        <!-- Рот грустный -->
+                        <path class="deer-mouth deer-mouth-sad" d="M 92 148 Q 100 140 108 148" stroke="#5c3a24" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                        <!-- Ягодка во рту (скрыта) -->
+                        <g class="deer-berry">
+                            <circle cx="115" cy="142" r="6" fill="#e74c3c"/>
+                            <circle cx="113" cy="140" r="2" fill="#ff8780"/>
+                            <path d="M 115 136 L 117 132" stroke="#27ae60" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M 117 132 L 120 131" stroke="#27ae60" stroke-width="1.5" stroke-linecap="round"/>
+                        </g>
+                    </svg>
                     <div class="deer-name" id="deerName">Ваш оленёнок</div>
                 </div>
 
