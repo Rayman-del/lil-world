@@ -7,10 +7,16 @@
 
     <title>Наш маленький мир</title>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&family=Nunito+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Основные стили -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -70,6 +76,7 @@
 
             <div class="rename-card">
                 <h3>Как назовём нашего друга?</h3>
+
                 <div class="rename-input">
                     <input type="text" id="nameInput" placeholder="Имя оленёнка">
                     <button onclick="renameDeer()">♡</button>
@@ -78,13 +85,11 @@
 
         </section>
 
-
         <section class="page" id="relations">
             <h2>Наши отношения ❤️</h2>
             <p>Место для ваших ежедневных вопросов, глубоких тестов и совместных открытий.</p>
             <div class="placeholder">Скоро здесь появятся ваши первые вопросы.</div>
         </section>
-
 
         <section class="page" id="memories">
             <h2>Наши воспоминания 📖</h2>
@@ -92,13 +97,11 @@
             <div class="placeholder">Здесь будет ваша общая книга воспоминаний.</div>
         </section>
 
-
         <section class="page" id="nature">
             <h2>Наш маленький мир природы 🐦</h2>
             <p>Наблюдения за птицами, фотографии и открытия.</p>
             <div class="placeholder">Скоро здесь появится ваш природный дневник.</div>
         </section>
-
 
         <section class="page" id="shopping">
             <h2>Наши покупки 🧺</h2>
@@ -113,7 +116,6 @@
             </div>
         </section>
 
-
         <section class="page" id="garden">
             <h2>Наш сад 🪴</h2>
             <p>Здесь будут жить твои растения.</p>
@@ -121,7 +123,6 @@
         </section>
 
     </main>
-
 
     <nav class="bottom-nav">
 
@@ -137,7 +138,7 @@
 
         <button class="nav-item" onclick="showPage('memories', this)">
             <span>▤</span>
-<small>Память</small>
+            <small>Память</small>
         </button>
 
         <button class="nav-item" onclick="showPage('nature', this)">
