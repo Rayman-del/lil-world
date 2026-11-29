@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#e6eee5">
+
+    <title>Наш маленький мир</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="top-header">
+        <div>
+            <p class="subtitle">НАШЕ МЕСТО</p>
+            <h1>Маленький мир 🌿</h1>
+        </div>
+
+        <div class="weather">☁️</div>
+    </header>
+
+    <main>
+
+        <section class="page active" id="home">
+
+            <div class="welcome">
+                <p>Хорошо, что вы здесь.</p>
+                <span>Это маленький мир, который принадлежит вам двоим.</span>
+            </div>
+
+            <div class="deer-scene">
+
+                <div class="sun"></div>
+
+                <div class="sea">
+                    <div class="wave wave-one"></div>
+                    <div class="wave wave-two"></div>
+                </div>
+
+                <div class="deer-container" id="deer">
+                    <div class="deer-emoji">🦌</div>
+                    <div class="deer-name" id="deerName">Ваш оленёнок</div>
+                </div>
+
+                <div class="grass">🌿 🌱 🍃 🌾</div>
+
+            </div>
+
+            <div class="pet-card">
+                <h2 id="petGreeting">Привет! Я вас ждал.</h2>
+                <p>Ваш маленький лесной друг.</p>
+
+                <div class="pet-actions">
+                    <button onclick="petDeer()">♡ Погладить</button>
+                    <button onclick="feedDeer()">🌿 Покормить</button>
+                </div>
+
+                <p id="petMessage" class="pet-message">
+                    Оленёнок рад вас видеть.
+                </p>
+            </div>
+
+            <div class="rename-card">
+                <h3>Как назовём нашего друга?</h3>
+                <div class="rename-input">
+                    <input type="text" id="nameInput" placeholder="Имя оленёнка">
+                    <button onclick="renameDeer()">♡</button>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="page" id="relations">
+            <h2>Наши отношения ❤️</h2>
+            <p>Место для ваших ежедневных вопросов, глубоких тестов и совместных открытий.</p>
+            <div class="placeholder">Скоро здесь появятся ваши первые вопросы.</div>
+        </section>
+
+
+        <section class="page" id="memories">
+            <h2>Наши воспоминания 📖</h2>
+            <p>Маленькие события, которые хочется сохранить.</p>
+            <div class="placeholder">Здесь будет ваша общая книга воспоминаний.</div>
+        </section>
+
+
+        <section class="page" id="nature">
+            <h2>Наш маленький мир природы 🐦</h2>
+            <p>Наблюдения за птицами, фотографии и открытия.</p>
+            <div class="placeholder">Скоро здесь появится ваш природный дневник.</div>
+        </section>
+
+
+        <section class="page" id="shopping">
+            <h2>Наши покупки 🧺</h2>
+            <p>Всё, что вам хочется приобрести.</p>
+
+            <div class="shopping-list">
+                <button>🥑 Продукты</button>
+                <button>🎁 Виш-лист</button>
+                <button>🏠 Для дома</button>
+                <button>🚗 Для Марка II</button>
+                <button>🪴 Для растений</button>
+            </div>
+        </section>
+
+
+        <section class="page" id="garden">
+            <h2>Наш сад 🪴</h2>
+            <p>Здесь будут жить твои растения.</p>
+            <div class="placeholder">Каталог растений и календарь полива появятся здесь.</div>
+        </section>
+
+    </main>
+
+
+    <nav class="bottom-nav">
+
+        <button class="nav-item active" onclick="showPage('home', this)">
+            <span>⌂</span>
+            <small>Дом</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('relations', this)">
+            <span>♡</span>
+            <small>Мы</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('memories', this)">
+            <span>▤</span>
+<small>Память</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('nature', this)">
+            <span>♧</span>
+            <small>Природа</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('shopping', this)">
+            <span>▧</span>
+            <small>Покупки</small>
+        </button>
+
+        <button class="nav-item" onclick="showPage('garden', this)">
+            <span>❀</span>
+            <small>Сад</small>
+        </button>
+
+    </nav>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
