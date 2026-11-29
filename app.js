@@ -25,7 +25,6 @@ function randomMessage(messages) {
     return messages[Math.floor(Math.random() * messages.length)];
 }
 
-// Находим элементы страницы
 function getDeerElements() {
     return {
         deer: document.querySelector('#deer'),
@@ -58,20 +57,17 @@ function showDeerBubble(message) {
 }
 
 // ==================================
-// УПРАВЛЕНИЕ ЭМОЦИЯМИ ОЛЕНЁНКА ❤️
+// УПРАВЛЕНИЕ ЭМОЦИЯМИ ❤️
 // ==================================
 
 let emotionTimer = null;
 
-// Сбрасываем все эмоции и возвращаем спокойное состояние
 function resetDeerEmotion() {
     const deer = document.getElementById('deer');
     if (!deer) return;
-
     deer.classList.remove('deer--happy', 'deer--sad', 'deer--eating');
 }
 
-// Устанавливаем эмоцию на время (в миллисекундах)
 function setDeerEmotion(emotion, duration = 3500) {
     const deer = document.getElementById('deer');
     if (!deer) return;
@@ -121,13 +117,9 @@ function petDeer() {
         petMessage.textContent = randomMessage(petMessages);
     }
 
-    // Показываем эмоцию счастья
     setDeerEmotion('happy', 3500);
-
-    // Прыжок
     animateDeer();
 
-    // Облачко с репликой
     showDeerBubble(randomMessage([
         'Ой, щекотно! ❤️',
         'Мне так нравится, когда ты рядом!',
@@ -152,13 +144,9 @@ function feedDeer() {
         petMessage.textContent = randomMessage(feedMessages);
     }
 
-    // Показываем эмоцию кормления (с ягодкой)
     setDeerEmotion('eating', 4000);
-
-    // Прыжок
     animateDeer();
 
-    // Облачко с репликой
     showDeerBubble(randomMessage([
         'Ммм! Как вкусно! 🍓',
         'Спасибо за ягодки!',
@@ -201,7 +189,6 @@ function renameDeer() {
     if (petGreeting) petGreeting.textContent = `Привет! Я ${newName}!`;
     if (petMessage) petMessage.textContent = 'Мне очень нравится моё новое имя! ❤️';
 
-    // Показываем радость от нового имени
     setDeerEmotion('happy', 3500);
     animateDeer();
 
@@ -254,7 +241,7 @@ function loadDeerName() {
 }
 
 // ==================================
-// ПРИВЕТСТВИЕ ПРИ ЗАГРУЗКЕ
+// ПРИВЕТСТВИЕ
 // ==================================
 
 function showWelcomeBubble() {
@@ -277,12 +264,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const { deer, nameInput } = getDeerElements();
 
-    // Нажатие на оленёнка = погладить
     if (deer) {
         deer.addEventListener('click', petDeer);
     }
 
-    // Enter в поле имени
     if (nameInput) {
         nameInput.addEventListener('keydown', event => {
             if (event.key === 'Enter') {
@@ -291,13 +276,11 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Приветственное облачко при загрузке
     showWelcomeBubble();
 
     console.log('Наш маленький мир загружен! 🌿');
 });
 
-// Делаем функции доступными для onclick в HTML
 window.petDeer = petDeer;
 window.feedDeer = feedDeer;
 window.renameDeer = renameDeer;
