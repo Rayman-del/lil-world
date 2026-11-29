@@ -54,122 +54,168 @@
                     Привет! Я так рад тебя видеть! ❤️
                 </div>
 
-                <!-- БЕМБИ-ОЛЕНЁНОК 🦌 -->
+                <!-- НОВЫЙ ДИЗАЙН ОЛЕНЁНКА (BEMBI STYLE) -->
                 <div class="deer-container" id="deer">
-                    <svg viewBox="0 0 200 280" class="deer-svg" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 400 420" class="deer-svg" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="fur">
+                                <stop offset="0%" stop-color="#DFA66F"/>
+                                <stop offset="100%" stop-color="#A9683F"/>
+                            </radialGradient>
+                            <radialGradient id="lightFur">
+                                <stop offset="0%" stop-color="#FFF0D7"/>
+                                <stop offset="100%" stop-color="#E9CBA6"/>
+                            </radialGradient>
+                            <radialGradient id="nose">
+                                <stop offset="0%" stop-color="#F6A2A0"/>
+                                <stop offset="100%" stop-color="#A95F57"/>
+                            </radialGradient>
+                        </defs>
 
-                        <!-- Хвостик -->
-                        <ellipse cx="140" cy="215" rx="8" ry="5" fill="#a87a4f" transform="rotate(-20 140 215)"/>
+                        <!-- Тень -->
+                        <ellipse cx="200" cy="395" rx="85" ry="12" fill="#68452F" opacity=".13"/>
 
-                        <!-- Тело (маленькое, округлое) -->
-                        <ellipse cx="100" cy="210" rx="42" ry="32" fill="#c89b6c"/>
+                        <!-- Хвост -->
+                        <g id="tail">
+                            <ellipse cx="285" cy="285" rx="17" ry="23" fill="#A9683F" transform="rotate(35 285 285)"/>
+                            <ellipse cx="291" cy="283" rx="10" ry="14" fill="#FFF0D7"/>
+                        </g>
 
-                        <!-- Пятнышки на теле -->
-                        <circle cx="80" cy="200" r="3.5" fill="#f4e4c8" opacity="0.9"/>
-                        <circle cx="95" cy="220" r="3" fill="#f4e4c8" opacity="0.9"/>
-                        <circle cx="115" cy="205" r="3.5" fill="#f4e4c8" opacity="0.9"/>
-                        <circle cx="125" cy="220" r="2.5" fill="#f4e4c8" opacity="0.9"/>
-                        <circle cx="85" cy="218" r="2.5" fill="#f4e4c8" opacity="0.9"/>
+                        <!-- Тело -->
+                        <g id="body">
+                            <ellipse cx="205" cy="290" rx="91" ry="73" fill="url(#fur)"/>
+                            <ellipse cx="205" cy="310" rx="55" ry="45" fill="url(#lightFur)"/>
+                            <g fill="#F9D9A9">
+                                <ellipse cx="155" cy="245" rx="8" ry="12"/>
+                                <ellipse cx="181" cy="229" rx="7" ry="10"/>
+                                <ellipse cx="210" cy="224" rx="8" ry="11"/>
+                                <ellipse cx="238" cy="235" rx="7" ry="10"/>
+                                <ellipse cx="260" cy="252" rx="6" ry="9"/>
+                                <ellipse cx="173" cy="266" rx="7" ry="10"/>
+                                <ellipse cx="225" cy="260" rx="7" ry="10"/>
+                            </g>
+                        </g>
 
-                        <!-- Ножки (тонкие, длинные — как у Бемби) -->
-                        <rect x="78" y="235" width="7" height="35" rx="3.5" fill="#a87a4f"/>
-                        <rect x="115" y="235" width="7" height="35" rx="3.5" fill="#a87a4f"/>
-                        <!-- Копытца -->
-                        <ellipse cx="81.5" cy="272" rx="4" ry="2.5" fill="#5c3a24"/>
-                        <ellipse cx="118.5" cy="272" rx="4" ry="2.5" fill="#5c3a24"/>
+                        <!-- Задние ноги -->
+                        <g id="backLegs">
+                            <g id="backLegLeft">
+                                <path d="M145 325 Q130 350 140 372 L153 372 Q160 350 164 331" fill="#A9683F"/>
+                                <ellipse cx="147" cy="375" rx="12" ry="7" fill="#49352D"/>
+                            </g>
+                            <g id="backLegRight">
+                                <path d="M245 328 Q253 352 246 373 L260 373 Q270 350 263 325" fill="#A9683F"/>
+                                <ellipse cx="253" cy="375" rx="12" ry="7" fill="#49352D"/>
+                            </g>
+                        </g>
+
+                        <!-- Передние ноги -->
+                        <g id="frontLegs">
+                            <g id="frontLegLeft">
+                                <path d="M163 320 Q155 345 160 374 L176 374 Q181 346 179 321" fill="#C18453"/>
+                                <ellipse cx="168" cy="377" rx="12" ry="7" fill="#49352D"/>
+                            </g>
+                            <g id="frontLegRight">
+                                <path d="M218 320 Q215 346 221 374 L237 374 Q241 346 235 320" fill="#C18453"/>
+                                <ellipse cx="229" cy="377" rx="12" ry="7" fill="#49352D"/>
+                            </g>
+                        </g>
 
                         <!-- Шея -->
-                        <ellipse cx="100" cy="170" rx="18" ry="22" fill="#c89b6c"/>
+                        <path d="M180 248 Q170 210 184 180 Q215 168 239 195 Q249 226 231 270 Z" fill="url(#fur)"/>
 
-                        <!-- Голова (большая, круглая) -->
-                        <circle cx="100" cy="110" r="58" fill="#d4a87a"/>
+                        <!-- Голова -->
+                        <g id="head">
+                            <!-- Уши (с классами для анимации) -->
+                            <g class="deer-ears">
+                                <g id="earLeft" class="deer-ear-left">
+                                    <path d="M147 105 Q95 40 112 20 Q149 28 174 99 Z" fill="#A9683F"/>
+                                    <path d="M148 91 Q117 43 118 36 Q146 50 164 94 Z" fill="#EFAE9F"/>
+                                </g>
+                                <g id="earRight" class="deer-ear-right">
+                                    <path d="M245 102 Q282 38 305 51 Q307 85 266 121 Z" fill="#A9683F"/>
+                                    <path d="M257 100 Q286 64 297 64 Q286 91 265 109 Z" fill="#EFAE9F"/>
+                                </g>
+                            </g>
 
-                        <!-- Ушки (большие, торчат) -->
-                        <g class="deer-ears">
-                            <ellipse class="deer-ear deer-ear-left" cx="52" cy="70" rx="14" ry="28" fill="#c89b6c" transform="rotate(-30 52 70)"/>
-                            <ellipse class="deer-ear deer-ear-right" cx="148" cy="70" rx="14" ry="28" fill="#c89b6c" transform="rotate(30 148 70)"/>
-                            <!-- Внутренняя часть ушей (розовая) -->
-                            <ellipse cx="52" cy="72" rx="7" ry="18" fill="#f4c9a8" transform="rotate(-30 52 72)"/>
-                            <ellipse cx="148" cy="72" rx="7" ry="18" fill="#f4c9a8" transform="rotate(30 148 72)"/>
+                            <!-- Рожки -->
+                            <g id="antlers" fill="none" stroke="#765039" stroke-width="8" stroke-linecap="round">
+                                <path d="M165 87 Q150 55 142 44 M150 59 L130 53 M151 65 L165 48"/>
+                                <path d="M240 87 Q256 54 268 46 M257 62 L277 52 M256 67 L242 48"/>
+                            </g>
+
+                            <!-- Череп -->
+                            <ellipse cx="205" cy="137" rx="72" ry="76" fill="url(#fur)"/>
+
+                            <!-- Щёчки -->
+                            <ellipse cx="157" cy="160" rx="23" ry="20" fill="#D9957D" opacity=".35"/>
+                            <ellipse cx="252" cy="160" rx="23" ry="20" fill="#D9957D" opacity=".35"/>
+
+                            <!-- Белая мордочка -->
+                            <ellipse cx="205" cy="170" rx="48" ry="33" fill="url(#lightFur)"/>
+
+                            <!-- ГЛАЗА (С переключением состояний) -->
+                            
+                            <!-- Спокойные глаза -->
+                            <g id="eyesNormal" class="deer-eyes deer-eyes-normal">
+                                <g id="eyeLeft">
+                                    <ellipse cx="174" cy="135" rx="13" ry="18" fill="#34251E"/>
+                                    <ellipse cx="178" cy="129" rx="5" ry="6" fill="white"/>
+                                    <ellipse cx="169" cy="142" rx="2.5" ry="3" fill="white"/>
+                                </g>
+                                <g id="eyeRight">
+                                    <ellipse cx="235" cy="135" rx="13" ry="18" fill="#34251E"/>
+                                    <ellipse cx="239" cy="129" rx="5" ry="6" fill="white"/>
+                                    <ellipse cx="230" cy="142" rx="2.5" ry="3" fill="white"/>
+                                </g>
+                            </g>
+
+                            <!-- Счастливые глаза (дуги) -->
+                            <g id="eyesHappy" class="deer-eyes deer-eyes-happy">
+                                <path d="M160 135 Q174 120 188 135" stroke="#34251E" stroke-width="4" fill="none" stroke-linecap="round"/>
+                                <path d="M221 135 Q235 120 249 135" stroke="#34251E" stroke-width="4" fill="none" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Грустные глаза -->
+                            <g id="eyesSad" class="deer-eyes deer-eyes-sad">
+                                <ellipse cx="174" cy="138" rx="13" ry="16" fill="#34251E"/>
+                                <ellipse cx="235" cy="138" rx="13" ry="16" fill="#34251E"/>
+                                <circle cx="178" cy="132" r="4" fill="white"/>
+                                <circle cx="239" cy="132" r="4" fill="white"/>
+                                <!-- Бровки домиком -->
+                                <path d="M162 120 Q174 125 186 118" stroke="#34251E" stroke-width="2" fill="none"/>
+                                <path d="M223 118 Q235 125 247 120" stroke="#34251E" stroke-width="2" fill="none"/>
+                            </g>
+
+                            <!-- Нос -->
+                            <ellipse cx="205" cy="172" rx="11" ry="8" fill="url(#nose)"/>
+
+                            <!-- РОТ (С переключением состояний) -->
+                            
+                            <!-- Спокойный рот -->
+                            <path id="mouthCalm" class="deer-mouth deer-mouth-calm"
+                                  d="M197 185 Q205 191 213 185"
+                                  stroke="#805348" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                            <!-- Счастливый рот -->
+                            <path id="mouthHappy" class="deer-mouth deer-mouth-happy"
+                                  d="M192 182 Q205 198 218 182"
+                                  stroke="#805348" stroke-width="2.5" fill="#f4a8a8" stroke-linecap="round"/>
+
+                            <!-- Грустный рот -->
+                            <path id="mouthSad" class="deer-mouth deer-mouth-sad"
+                                  d="M197 192 Q205 185 213 192"
+                                  stroke="#805348" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+                            <!-- Подбородок -->
+                            <ellipse cx="205" cy="190" rx="17" ry="9" fill="#F7E5CA"/>
+
+                            <!-- Ягодка (скрыта по умолчанию) -->
+                            <g class="deer-berry">
+                                <circle cx="220" cy="185" r="8" fill="#e74c3c"/>
+                                <circle cx="218" cy="182" r="3" fill="#ff8780"/>
+                                <path d="M220 177 L222 173" stroke="#27ae60" stroke-width="2" stroke-linecap="round"/>
+                            </g>
                         </g>
-
-                        <!-- Пятнышки на лбу -->
-                        <circle cx="78" cy="75" r="3" fill="#f4e4c8" opacity="0.8"/>
-                        <circle cx="122" cy="75" r="3" fill="#f4e4c8" opacity="0.8"/>
-                        <circle cx="100" cy="65" r="2.5" fill="#f4e4c8" opacity="0.8"/>
-
-                        <!-- Светлая мордочка -->
-                        <ellipse cx="100" cy="135" rx="32" ry="25" fill="#f4d9b8"/>
-
-                        <!-- Щёчки (румянец) -->
-                        <circle cx="68" cy="130" r="8" fill="#f4a8a8" opacity="0.45"/>
-                        <circle cx="132" cy="130" r="8" fill="#f4a8a8" opacity="0.45"/>
-
-                        <!-- === ГЛАЗЫ (ОГРОМНЫЕ, БЕМБИ-СТИЛЬ) === -->
-
-                        <!-- Спокойные глаза -->
-                        <g class="deer-eyes deer-eyes-normal">
-                            <!-- Белки -->
-                            <ellipse cx="78" cy="105" rx="14" ry="16" fill="#ffffff"/>
-                            <ellipse cx="122" cy="105" rx="14" ry="16" fill="#ffffff"/>
-                            <!-- Зрачки (большие, тёмные) -->
-                            <ellipse cx="80" cy="107" rx="9" ry="12" fill="#2d1810"/>
-                            <ellipse cx="120" cy="107" rx="9" ry="12" fill="#2d1810"/>
-                            <!-- Большие блики -->
-                            <circle cx="83" cy="101" r="4" fill="#ffffff"/>
-                            <circle cx="123" cy="101" r="4" fill="#ffffff"/>
-                            <!-- Маленькие блики -->
-                            <circle cx="77" cy="112" r="1.8" fill="#ffffff"/>
-                            <circle cx="117" cy="112" r="1.8" fill="#ffffff"/>
-                            <!-- Реснички -->
-                            <path d="M 65 98 L 62 94" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M 68 95 L 66 91" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M 135 98 L 138 94" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M 132 95 L 134 91" stroke="#2d1810" stroke-width="1.5" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Счастливые глаза (дуги-улыбки) -->
-                        <g class="deer-eyes deer-eyes-happy">
-                            <path d="M 66 108 Q 78 95 90 108" stroke="#2d1810" stroke-width="4" fill="none" stroke-linecap="round"/>
-                            <path d="M 110 108 Q 122 95 134 108" stroke="#2d1810" stroke-width="4" fill="none" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Грустные глаза -->
-                        <g class="deer-eyes deer-eyes-sad">
-                            <ellipse cx="78" cy="108" rx="13" ry="14" fill="#ffffff"/>
-                            <ellipse cx="122" cy="108" rx="13" ry="14" fill="#ffffff"/>
-                            <ellipse cx="80" cy="110" rx="8" ry="10" fill="#2d1810"/>
-                            <ellipse cx="120" cy="110" rx="8" ry="10" fill="#2d1810"/>
-                            <circle cx="82" cy="105" r="3" fill="#ffffff"/>
-                            <circle cx="122" cy="105" r="3" fill="#ffffff"/>
-                            <!-- Грустные бровки -->
-                            <path d="M 66 95 Q 78 100 90 93" stroke="#2d1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                            <path d="M 110 93 Q 122 100 134 95" stroke="#2d1810" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Носик -->
-                        <ellipse cx="100" cy="138" rx="7" ry="5" fill="#3d2817"/>
-                        <ellipse cx="98" cy="136" rx="2" ry="1.5" fill="#6b4a35" opacity="0.6"/>
-
-                        <!-- === РОТ === -->
-
-                        <!-- Спокойный рот -->
-                        <path class="deer-mouth deer-mouth-calm" d="M 92 150 Q 100 154 108 150" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-                        <!-- Счастливый рот (широкая улыбка) -->
-                        <path class="deer-mouth deer-mouth-happy" d="M 88 148 Q 100 160 112 148" stroke="#3d2817" stroke-width="2.5" fill="#f4a8a8" stroke-linecap="round"/>
-
-                        <!-- Грустный рот -->
-                        <path class="deer-mouth deer-mouth-sad" d="M 92 155 Q 100 148 108 155" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-                        <!-- Ягодка во рту (при кормлении) -->
-                        <g class="deer-berry">
-                            <circle cx="112" cy="152" r="7" fill="#e74c3c"/>
-                            <circle cx="110" cy="149" r="2.5" fill="#ff8780"/>
-                            <path d="M 112 145 L 114 141" stroke="#27ae60" stroke-width="2" stroke-linecap="round"/>
-                            <path d="M 114 141 L 117 140" stroke="#27ae60" stroke-width="1.5" stroke-linecap="round"/>
-                        </g>
-
                     </svg>
                     <div class="deer-name" id="deerName">Ваш оленёнок</div>
                 </div>
