@@ -29,7 +29,6 @@ function randomMessage(messages) {
 function getDeerElements() {
     return {
         deer: document.querySelector('#deer'),
-        emoji: document.querySelector('.deer-emoji'),
         deerName: document.querySelector('#deerName'),
         petGreeting: document.querySelector('#petGreeting'),
         petMessage: document.querySelector('#petMessage'),
@@ -38,7 +37,7 @@ function getDeerElements() {
 }
 
 // ==================================
-// ОБЛАЧКО ДИАЛОГА (НОВОЕ)
+// ОБЛАЧКО ДИАЛОГА 💬
 // ==================================
 
 let bubbleTimer = null;
@@ -59,32 +58,56 @@ function showDeerBubble(message) {
 }
 
 // ==================================
-// АНИМАЦИЯ ОЛЕНЁНКА
+// УПРАВЛЕНИЕ ЭМОЦИЯМИ ОЛЕНЁНКА ❤️
+// ==================================
+
+let emotionTimer = null;
+
+// Сбрасываем все эмоции и возвращаем спокойное состояние
+function resetDeerEmotion() {
+    const deer = document.getElementById('deer');
+    if (!deer) return;
+
+    deer.classList.remove('deer--happy', 'deer--sad', 'deer--eating');
+}
+
+// Устанавливаем эмоцию на время (в миллисекундах)
+function setDeerEmotion(emotion, duration = 3500) {
+    const deer = document.getElementById('deer');
+    if (!deer) return;
+
+    resetDeerEmotion();
+    deer.classList.add('deer--' + emotion);
+
+    clearTimeout(emotionTimer);
+    emotionTimer = setTimeout(() => {
+        resetDeerEmotion();
+    }, duration);
+}
+
+// ==================================
+// АНИМАЦИЯ ПРЫЖКА
 // ==================================
 
 function animateDeer() {
-    const emoji = document.querySelector('.deer-emoji');
+    const deer = document.getElementById('deer');
 
-    if (!emoji) {
-        console.warn('Не найден элемент .deer-emoji');
+    if (!deer) {
+        console.warn('Не найден элемент #deer');
         return;
     }
 
-    // Удаляем класс, чтобы повторное нажатие
-    // тоже запускало анимацию с самого начала
-    emoji.classList.remove('happy-hop');
+    deer.classList.remove('deer--hop');
+    void deer.offsetWidth;
+    deer.classList.add('deer--hop');
 
-    void emoji.offsetWidth;
-
-    emoji.classList.add('happy-hop');
-
-    emoji.addEventListener('animationend', () => {
-        emoji.classList.remove('happy-hop');
+    deer.addEventListener('animationend', () => {
+        deer.classList.remove('deer--hop');
     }, { once: true });
 }
 
 // ==================================
-// ПОГЛАЖИВАНИЕ (ОБНОВЛЕНО)
+// ПОГЛАЖИВАНИЕ
 // ==================================
 
 function petDeer() {
@@ -98,6 +121,13 @@ function petDeer() {
         petMessage.textContent = randomMessage(petMessages);
     }
 
+    // Показываем эмоцию счастья
+    setDeerEmotion('happy', 3500);
+
+    // Прыжок
+    animateDeer();
+
+    // Облачко с репликой
     showDeerBubble(randomMessage([
         'Ой, щекотно! ❤️',
         'Мне так нравится, когда ты рядом!',
@@ -105,12 +135,10 @@ function petDeer() {
         'Ты мой любимый человек!',
         'Хи-хи! Я очень рад!'
     ]));
-
-    animateDeer();
 }
 
 // ==================================
-// КОРМЛЕНИЕ (ОБНОВЛЕНО)
+// КОРМЛЕНИЕ
 // ==================================
 
 function feedDeer() {
@@ -124,6 +152,13 @@ function feedDeer() {
         petMessage.textContent = randomMessage(feedMessages);
     }
 
+    // Показываем эмоцию кормления (с ягодкой)
+    setDeerEmotion('eating', 4000);
+
+    // Прыжок
+    animateDeer();
+
+    // Облачко с репликой
     showDeerBubble(randomMessage([
         'Ммм! Как вкусно! 🍓',
         'Спасибо за ягодки!',
@@ -131,8 +166,6 @@ function feedDeer() {
         'Я так люблю твои угощения!',
         'Теперь у меня много сил!'
     ]));
-
-    animateDeer();
 }
 
 // ==================================
@@ -168,7 +201,11 @@ function renameDeer() {
     if (petGreeting) petGreeting.textContent = `Привет! Я ${newName}!`;
     if (petMessage) petMessage.textContent = 'Мне очень нравится моё новое имя! ❤️';
 
+    // Показываем радость от нового имени
+    setDeerEmotion('happy', 3500);
     animateDeer();
+
+    showDeerBubble(`Теперь меня зовут ${newName}! ❤️`);
 }
 
 // ==================================
@@ -217,19 +254,32 @@ function loadDeerName() {
 }
 
 // ==================================
+// ПРИВЕТСТВИЕ ПРИ ЗАГРУЗКЕ
+// ==================================
+
+function showWelcomeBubble() {
+    setTimeout(() => {
+        showDeerBubble(randomMessage([
+            'Привет! Я так рад тебя видеть! ❤️',
+            'Ура, ты пришёл! 🌿',
+            'Я ждал тебя! 🦌',
+            'Здравствуй, мой друг! ✨'
+        ]));
+    }, 800);
+}
+
+// ==================================
 // ЗАПУСК
 // ==================================
 
 document.addEventListener('DOMContentLoaded', () => {
     loadDeerName();
 
-    const { deer, emoji, nameInput } = getDeerElements();
+    const { deer, nameInput } = getDeerElements();
 
-    // Нажатие на оленёнка
-    const clickTarget = deer || emoji;
-
-    if (clickTarget) {
-        clickTarget.addEventListener('click', petDeer);
+    // Нажатие на оленёнка = погладить
+    if (deer) {
+        deer.addEventListener('click', petDeer);
     }
 
     // Enter в поле имени
@@ -240,6 +290,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // Приветственное облачко при загрузке
+    showWelcomeBubble();
 
     console.log('Наш маленький мир загружен! 🌿');
 });
