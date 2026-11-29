@@ -1,4 +1,3 @@
-
 /* ==================================
    НАШ МАЛЕНЬКИЙ МИР 🌿
    Интерактивность сайта
@@ -39,6 +38,27 @@ function getDeerElements() {
 }
 
 // ==================================
+// ОБЛАЧКО ДИАЛОГА (НОВОЕ)
+// ==================================
+
+let bubbleTimer = null;
+
+function showDeerBubble(message) {
+    const bubble = document.getElementById('deerBubble');
+
+    if (!bubble) return;
+
+    bubble.textContent = message;
+    bubble.classList.add('visible');
+
+    clearTimeout(bubbleTimer);
+
+    bubbleTimer = setTimeout(() => {
+        bubble.classList.remove('visible');
+    }, 4500);
+}
+
+// ==================================
 // АНИМАЦИЯ ОЛЕНЁНКА
 // ==================================
 
@@ -64,27 +84,53 @@ function animateDeer() {
 }
 
 // ==================================
-// ПОГЛАЖИВАНИЕ
+// ПОГЛАЖИВАНИЕ (ОБНОВЛЕНО)
 // ==================================
 
 function petDeer() {
     const { petGreeting, petMessage } = getDeerElements();
 
-    if (petGreeting) petGreeting.textContent = 'Как приятно! ❤️';
-    if (petMessage) petMessage.textContent = randomMessage(petMessages);
+    if (petGreeting) {
+        petGreeting.textContent = 'Как приятно! ❤️';
+    }
+
+    if (petMessage) {
+        petMessage.textContent = randomMessage(petMessages);
+    }
+
+    showDeerBubble(randomMessage([
+        'Ой, щекотно! ❤️',
+        'Мне так нравится, когда ты рядом!',
+        'Погладь меня ещё немножко!',
+        'Ты мой любимый человек!',
+        'Хи-хи! Я очень рад!'
+    ]));
 
     animateDeer();
 }
 
 // ==================================
-// КОРМЛЕНИЕ
+// КОРМЛЕНИЕ (ОБНОВЛЕНО)
 // ==================================
 
 function feedDeer() {
     const { petGreeting, petMessage } = getDeerElements();
 
-    if (petGreeting) petGreeting.textContent = 'Ммм, вкусно! 🌿';
-    if (petMessage) petMessage.textContent = randomMessage(feedMessages);
+    if (petGreeting) {
+        petGreeting.textContent = 'Ммм, вкусно! 🌿';
+    }
+
+    if (petMessage) {
+        petMessage.textContent = randomMessage(feedMessages);
+    }
+
+    showDeerBubble(randomMessage([
+        'Ммм! Как вкусно! 🍓',
+        'Спасибо за ягодки!',
+        'Можно мне ещё орешек?',
+        'Я так люблю твои угощения!',
+        'Теперь у меня много сил!'
+    ]));
 
     animateDeer();
 }
