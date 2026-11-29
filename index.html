@@ -7,7 +7,6 @@
 
     <title>Наш маленький мир</title>
 
-    <!-- Подключение шрифтов -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -16,7 +15,6 @@
         rel="stylesheet"
     >
 
-    <!-- Основные стили -->
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -56,195 +54,70 @@
                     Привет! Я так рад тебя видеть! ❤️
                 </div>
 
-                <!-- Сам оленёнок (НОВЫЙ ПЕРСОНАЖ) -->
+                <!-- БЕМБИ-ОЛЕНЁНОК 🦌 -->
                 <div class="deer-container" id="deer">
-                    <svg viewBox="0 0 200 260" class="deer-svg" xmlns="http://www.w3.org/2000/svg">
-                        <!-- Тело -->
-                        <ellipse cx="100" cy="200" rx="55" ry="45" fill="#c89b6c"/>
+                    <svg viewBox="0 0 200 280" class="deer-svg" xmlns="http://www.w3.org/2000/svg">
+
+                        <!-- Хвостик -->
+                        <ellipse cx="140" cy="215" rx="8" ry="5" fill="#a87a4f" transform="rotate(-20 140 215)"/>
+
+                        <!-- Тело (маленькое, округлое) -->
+                        <ellipse cx="100" cy="210" rx="42" ry="32" fill="#c89b6c"/>
+
                         <!-- Пятнышки на теле -->
-                        <circle cx="75" cy="195" r="4" fill="#a87a4f" opacity="0.6"/>
-                        <circle cx="120" cy="210" r="5" fill="#a87a4f" opacity="0.6"/>
-                        <circle cx="90" cy="220" r="3" fill="#a87a4f" opacity="0.6"/>
-                        <circle cx="115" cy="190" r="3" fill="#a87a4f" opacity="0.5"/>
+                        <circle cx="80" cy="200" r="3.5" fill="#f4e4c8" opacity="0.9"/>
+                        <circle cx="95" cy="220" r="3" fill="#f4e4c8" opacity="0.9"/>
+                        <circle cx="115" cy="205" r="3.5" fill="#f4e4c8" opacity="0.9"/>
+                        <circle cx="125" cy="220" r="2.5" fill="#f4e4c8" opacity="0.9"/>
+                        <circle cx="85" cy="218" r="2.5" fill="#f4e4c8" opacity="0.9"/>
 
-                        <!-- Ножки -->
-                        <rect x="75" y="235" width="10" height="20" rx="5" fill="#a87a4f"/>
-                        <rect x="115" y="235" width="10" height="20" rx="5" fill="#a87a4f"/>
+                        <!-- Ножки (тонкие, длинные — как у Бемби) -->
+                        <rect x="78" y="235" width="7" height="35" rx="3.5" fill="#a87a4f"/>
+                        <rect x="115" y="235" width="7" height="35" rx="3.5" fill="#a87a4f"/>
+                        <!-- Копытца -->
+                        <ellipse cx="81.5" cy="272" rx="4" ry="2.5" fill="#5c3a24"/>
+                        <ellipse cx="118.5" cy="272" rx="4" ry="2.5" fill="#5c3a24"/>
 
-                        <!-- Голова -->
-                        <circle cx="100" cy="110" r="55" fill="#d4a87a"/>
+                        <!-- Шея -->
+                        <ellipse cx="100" cy="170" rx="18" ry="22" fill="#c89b6c"/>
 
-                        <!-- Ушки -->
+                        <!-- Голова (большая, круглая) -->
+                        <circle cx="100" cy="110" r="58" fill="#d4a87a"/>
+
+                        <!-- Ушки (большие, торчат) -->
                         <g class="deer-ears">
-                            <path class="deer-ear deer-ear-left" d="M 60 70 Q 50 40 70 55 Z" fill="#c89b6c"/>
-                            <path class="deer-ear deer-ear-right" d="M 140 70 Q 150 40 130 55 Z" fill="#c89b6c"/>
-                            <path d="M 62 65 Q 55 48 68 58 Z" fill="#f4c9a8"/>
-                            <path d="M 138 65 Q 145 48 132 58 Z" fill="#f4c9a8"/>
+                            <ellipse class="deer-ear deer-ear-left" cx="52" cy="70" rx="14" ry="28" fill="#c89b6c" transform="rotate(-30 52 70)"/>
+                            <ellipse class="deer-ear deer-ear-right" cx="148" cy="70" rx="14" ry="28" fill="#c89b6c" transform="rotate(30 148 70)"/>
+                            <!-- Внутренняя часть ушей (розовая) -->
+                            <ellipse cx="52" cy="72" rx="7" ry="18" fill="#f4c9a8" transform="rotate(-30 52 72)"/>
+                            <ellipse cx="148" cy="72" rx="7" ry="18" fill="#f4c9a8" transform="rotate(30 148 72)"/>
                         </g>
 
-                        <!-- Пятнышки на голове -->
-                        <circle cx="75" cy="95" r="4" fill="#b8895c" opacity="0.5"/>
-                        <circle cx="125" cy="100" r="3" fill="#b8895c" opacity="0.5"/>
+                        <!-- Пятнышки на лбу -->
+                        <circle cx="78" cy="75" r="3" fill="#f4e4c8" opacity="0.8"/>
+                        <circle cx="122" cy="75" r="3" fill="#f4e4c8" opacity="0.8"/>
+                        <circle cx="100" cy="65" r="2.5" fill="#f4e4c8" opacity="0.8"/>
 
-                        <!-- Мордочка (светлая зона) -->
-                        <ellipse cx="100" cy="135" rx="28" ry="22" fill="#f4d9b8"/>
+                        <!-- Светлая мордочка -->
+                        <ellipse cx="100" cy="135" rx="32" ry="25" fill="#f4d9b8"/>
 
                         <!-- Щёчки (румянец) -->
-                        <circle cx="70" cy="125" r="6" fill="#f4a8a8" opacity="0.4"/>
-                        <circle cx="130" cy="125" r="6" fill="#f4a8a8" opacity="0.4"/>
+                        <circle cx="68" cy="130" r="8" fill="#f4a8a8" opacity="0.45"/>
+                        <circle cx="132" cy="130" r="8" fill="#f4a8a8" opacity="0.45"/>
 
-                        <!-- Глаза обычные -->
+                        <!-- === ГЛАЗЫ (ОГРОМНЫЕ, БЕМБИ-СТИЛЬ) === -->
+
+                        <!-- Спокойные глаза -->
                         <g class="deer-eyes deer-eyes-normal">
-                            <circle cx="82" cy="105" r="8" fill="#3d2817"/>
-                            <circle cx="118" cy="105" r="8" fill="#3d2817"/>
-                            <circle cx="84" cy="102" r="2.5" fill="#fff"/>
-                            <circle cx="120" cy="102" r="2.5" fill="#fff"/>
-                        </g>
-
-                        <!-- Глаза счастливые (скрыты) -->
-                        <g class="deer-eyes deer-eyes-happy">
-                            <path d="M 74 105 Q 82 98 90 105" stroke="#3d2817" stroke-width="3" fill="none" stroke-linecap="round"/>
-                            <path d="M 110 105 Q 118 98 126 105" stroke="#3d2817" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Глаза грустные (скрыты) -->
-                        <g class="deer-eyes deer-eyes-sad">
-                            <circle cx="82" cy="105" r="8" fill="#3d2817"/>
-                            <circle cx="118" cy="105" r="8" fill="#3d2817"/>
-                            <circle cx="84" cy="102" r="2.5" fill="#fff"/>
-                            <circle cx="120" cy="102" r="2.5" fill="#fff"/>
-                            <path d="M 74 95 Q 82 92 90 97" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
-                            <path d="M 110 97 Q 118 92 126 95" stroke="#3d2817" stroke-width="2" fill="none" stroke-linecap="round"/>
-                        </g>
-
-                        <!-- Нос -->
-                        <ellipse cx="100" cy="130" rx="6" ry="4" fill="#5c3a24"/>
-
-                        <!-- Рот спокойный -->
-                        <path class="deer-mouth deer-mouth-calm" d="M 92 142 Q 100 147 108 142" stroke="#5c3a24" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-                        <!-- Рот счастливый -->
-                        <path class="deer-mouth deer-mouth-happy" d="M 88 140 Q 100 152 112 140" stroke="#5c3a24" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-
-                        <!-- Рот грустный -->
-                        <path class="deer-mouth deer-mouth-sad" d="M 92 148 Q 100 140 108 148" stroke="#5c3a24" stroke-width="2" fill="none" stroke-linecap="round"/>
-
-                        <!-- Ягодка во рту (скрыта) -->
-                        <g class="deer-berry">
-                            <circle cx="115" cy="142" r="6" fill="#e74c3c"/>
-                            <circle cx="113" cy="140" r="2" fill="#ff8780"/>
-                            <path d="M 115 136 L 117 132" stroke="#27ae60" stroke-width="1.5" stroke-linecap="round"/>
-                            <path d="M 117 132 L 120 131" stroke="#27ae60" stroke-width="1.5" stroke-linecap="round"/>
-                        </g>
-                    </svg>
-                    <div class="deer-name" id="deerName">Ваш оленёнок</div>
-                </div>
-
-                <div class="grass">🌿 🌱 🍃 🌾</div>
-
-            </div>
-
-            <div class="pet-card">
-                <h2 id="petGreeting">Привет! Я вас ждал.</h2>
-                <p>Ваш маленький лесной друг.</p>
-
-                <div class="pet-actions">
-                    <button onclick="petDeer()">♡ Погладить</button>
-                    <button onclick="feedDeer()">🌿 Покормить</button>
-                </div>
-
-                <p id="petMessage" class="pet-message">
-                    Оленёнок рад вас видеть.
-                </p>
-            </div>
-
-            <div class="rename-card">
-                <h3>Как назовём нашего друга?</h3>
-
-                <div class="rename-input">
-                    <input type="text" id="nameInput" placeholder="Имя оленёнка">
-                    <button onclick="renameDeer()">♡</button>
-                </div>
-            </div>
-
-        </section>
-
-        <section class="page" id="relations">
-            <h2>Наши отношения ❤️</h2>
-            <p>Место для ваших ежедневных вопросов, глубоких тестов и совместных открытий.</p>
-            <div class="placeholder">Скоро здесь появятся ваши первые вопросы.</div>
-        </section>
-
-        <section class="page" id="memories">
-            <h2>Наши воспоминания 📖</h2>
-            <p>Маленькие события, которые хочется сохранить.</p>
-            <div class="placeholder">Здесь будет ваша общая книга воспоминаний.</div>
-        </section>
-
-        <section class="page" id="nature">
-            <h2>Наш маленький мир природы 🐦</h2>
-            <p>Наблюдения за птицами, фотографии и открытия.</p>
-            <div class="placeholder">Скоро здесь появится ваш природный дневник.</div>
-        </section>
-
-        <section class="page" id="shopping">
-            <h2>Наши покупки 🧺</h2>
-            <p>Всё, что вам хочется приобрести.</p>
-
-            <div class="shopping-list">
-                <button>🥑 Продукты</button>
-                <button>🎁 Виш-лист</button>
-                <button>🏠 Для дома</button>
-                <button>🚗 Для Марка II</button>
-                <button>🪴 Для растений</button>
-            </div>
-        </section>
-
-        <section class="page" id="garden">
-            <h2>Наш сад 🪴</h2>
-            <p>Здесь будут жить твои растения.</p>
-            <div class="placeholder">Каталог растений и календарь полива появятся здесь.</div>
-        </section>
-
-    </main>
-
-    <nav class="bottom-nav">
-
-        <button class="nav-item active" onclick="showPage('home', this)">
-            <span>⌂</span>
-            <small>Дом</small>
-        </button>
-
-        <button class="nav-item" onclick="showPage('relations', this)">
-            <span>♡</span>
-            <small>Мы</small>
-        </button>
-
-        <button class="nav-item" onclick="showPage('memories', this)">
-            <span>▤</span>
-            <small>Память</small>
-        </button>
-
-        <button class="nav-item" onclick="showPage('nature', this)">
-            <span>♧</span>
-            <small>Природа</small>
-        </button>
-
-        <button class="nav-item" onclick="showPage('shopping', this)">
-            <span>▧</span>
-            <small>Покупки</small>
-        </button>
-
-        <button class="nav-item" onclick="showPage('garden', this)">
-            <span>❀</span>
-            <small>Сад</small>
-        </button>
-
-    </nav>
-
-</div>
-
-<script src="app.js"></script>
-
-</body>
-</html>
+                            <!-- Белки -->
+                            <ellipse cx="78" cy="105" rx="14" ry="16" fill="#ffffff"/>
+                            <ellipse cx="122" cy="105" rx="14" ry="16" fill="#ffffff"/>
+                            <!-- Зрачки (большие, тёмные) -->
+                            <ellipse cx="80" cy="107" rx="9" ry="12" fill="#2d1810"/>
+                            <ellipse cx="120" cy="107" rx="9" ry="12" fill="#2d1810"/>
+                            <!-- Большие блики -->
+                            <circle cx="83" cy="101" r="4" fill="#ffffff"/>
+                            <circle cx="123" cy="101" r="4" fill="#ffffff"/>
+                            <!-- Маленькие блики -->
+                            <circle cx="77" cy="112" r="1.8" fill="#ffffff"/>
+                            <circle cx="117" cy="112
