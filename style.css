@@ -77,6 +77,10 @@ h1 {
     color: #8a9988;
 }
 
+/* ==================================
+   СЦЕНА (Фон, солнце, море, трава)
+================================== */
+
 .deer-scene {
     height: 380px;
     border-radius: 22px;
@@ -196,27 +200,32 @@ h1 {
     to { transform: rotate(1deg); }
 }
 
-.deer-container {
+/* ==================================
+   ОЛЕНЁНОК (Новый риг и анимации)
+================================== */
+
+.deer-container,
+.fawn-stage {
     position: absolute;
     z-index: 4;
     bottom: 20px;
     left: 0;
     right: 0;
     width: 100%;
-    max-width: 350px;
+    max-width: 360px;
     margin: auto;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     align-items: center;
+    user-select: none;
+    touch-action: manipulation;
 }
 
-#babyDeer {
+#fawn {
     width: 100%;
     overflow: visible;
-    transform-origin: center bottom;
     cursor: pointer;
-    user-select: none;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -229,145 +238,306 @@ h1 {
     text-align: center;
 }
 
-#body {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: breathing 3s ease-in-out infinite;
-}
-
-@keyframes breathing {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.025, 1.015); }
-}
-
-#head {
+/* Настройки трансформации для частей тела */
+#rig,
+#bodyPivot,
+#headPivot,
+#neckPivot,
+#tailPivot,
+#earL,
+#earR,
+#frontL,
+#frontR,
+#hindL,
+#hindR,
+#frontLUpper,
+#frontLLower,
+#frontRUpper,
+#frontRLower,
+#hindLUpper,
+#hindLLower,
+#hindRUpper,
+#hindRLower,
+#eyeL,
+#eyeR,
+#lidL,
+#lidR {
     transform-box: view-box;
-    transform-origin: 205px 210px;
-    animation: headIdle 4s ease-in-out infinite;
+}
+
+/* Точки вращения */
+#rig { transform-origin: 195px 380px; }
+#bodyPivot { transform-origin: 180px 300px; }
+#headPivot { transform-origin: 170px 180px; }
+#neckPivot { transform-origin: 170px 220px; }
+#tailPivot { transform-origin: 265px 250px; }
+#earL { transform-origin: 145px 105px; }
+#earR { transform-origin: 205px 105px; }
+#frontL { transform-origin: 165px 310px; }
+#frontR { transform-origin: 205px 310px; }
+#hindL { transform-origin: 140px 310px; }
+#hindR { transform-origin: 230px 310px; }
+
+/* Плавность суставов */
+#frontL,
+#frontR,
+#hindL,
+#hindR,
+#headPivot,
+#neckPivot,
+#tailPivot,
+#earL,
+#earR,
+#bodyPivot,
+#rig {
+    transition: transform .65s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Мягкая жизнь (базовые анимации) */
+#bodyPivot {
+    animation: breathe 3.8s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.015, 1.025); }
+}
+
+#headPivot {
+    animation: headIdle 5s ease-in-out infinite;
 }
 
 @keyframes headIdle {
-    0%, 100% { transform: rotate(0deg); }
-    50% { transform: rotate(2deg); }
-}
-
-#earLeft {
-    transform-box: view-box;
-    transform-origin: 158px 105px;
-    animation: leftEar 3s ease-in-out infinite;
-}
-
-#earRight {
-    transform-box: view-box;
-    transform-origin: 260px 110px;
-    animation: rightEar 3.5s ease-in-out infinite;
-}
-
-@keyframes leftEar {
     0%, 100% { transform: rotate(0); }
-    50% { transform: rotate(-8deg); }
+    35% { transform: rotate(-1.5deg); }
+    70% { transform: rotate(1.8deg); }
 }
 
-@keyframes rightEar {
+#earL {
+    animation: earIdleL 4.5s ease-in-out infinite;
+}
+
+@keyframes earIdleL {
     0%, 100% { transform: rotate(0); }
-    50% { transform: rotate(7deg); }
+    40% { transform: rotate(-5deg); }
+    70% { transform: rotate(2deg); }
 }
 
-#tail {
-    transform-box: view-box;
-    transform-origin: 280px 285px;
-    animation: tailMove 1.5s ease-in-out infinite;
+#earR {
+    animation: earIdleR 5s ease-in-out infinite;
 }
 
-@keyframes tailMove {
+@keyframes earIdleR {
     0%, 100% { transform: rotate(0); }
-    50% { transform: rotate(15deg); }
+    35% { transform: rotate(4deg); }
+    65% { transform: rotate(-3deg); }
 }
 
-#eyelids {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: blink 4s infinite;
+#tailPivot {
+    animation: tailIdle 3.5s ease-in-out infinite;
 }
 
-@keyframes blink {
-    0%, 44%, 48%, 100% { opacity: 0; }
-    45%, 47% { opacity: 1; }
-}
-
-#babyDeer.happy {
-    animation: happyJump .65s ease-in-out 2;
-}
-
-@keyframes happyJump {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-38px) rotate(3deg); }
-}
-
-#babyDeer.happy #earLeft,
-#babyDeer.happy #earRight {
-    animation: happyEars .3s ease-in-out infinite alternate;
-}
-
-@keyframes happyEars {
-    to { transform: rotate(18deg); }
-}
-
-#babyDeer.sad #head {
-    transform: rotate(-9deg);
-}
-
-#babyDeer.sad #earLeft { transform: rotate(20deg); }
-#babyDeer.sad #earRight { transform: rotate(-20deg); }
-#babyDeer.sad #tail { transform: rotate(-25deg); }
-
-#babyDeer.sad #mouth {
-    d: path("M197 190 Q205 181 213 190");
-}
-
-#babyDeer.curious #head {
-    transform: rotate(13deg);
-}
-
-#babyDeer.curious #earLeft { transform: rotate(-20deg); }
-#babyDeer.curious #earRight { transform: rotate(15deg); }
-
-#babyDeer.sleepy #eyelids {
-    opacity: .8;
-    animation: none;
-}
-
-#babyDeer.sleepy #head {
-    animation: sleepyHead 2s ease-in-out infinite;
-}
-
-@keyframes sleepyHead {
+@keyframes tailIdle {
     0%, 100% { transform: rotate(0); }
-    50% { transform: rotate(8deg) translateY(5px); }
+    50% { transform: rotate(5deg); }
 }
 
-#babyDeer.surprised #eyes {
-    transform-box: view-box;
-    transform-origin: center;
-    transform: scale(1.15);
+/* Веки */
+#lidL,
+#lidR {
+    opacity: 0;
+    transition: opacity .12s ease;
 }
 
-#babyDeer.surprised #earLeft,
-#babyDeer.surprised #earRight {
-    transform: translateY(-10px);
+#fawn.blink #lidL,
+#fawn.blink #lidR,
+#fawn.sleeping #lidL,
+#fawn.sleeping #lidR {
+    opacity: 1;
 }
 
-#babyDeer.playful #tail {
-    animation: tailMove .3s infinite;
+/* Текстура (зернистость) */
+#bodyShape,
+#headShape {
+    filter: url(#grain);
 }
 
-#babyDeer.playful #frontLegs {
-    animation: legDance .35s ease-in-out infinite alternate;
+/* ==================================
+   СОСТОЯНИЯ ОЛЕНЁНКА
+================================== */
+
+/* Любопытство */
+#fawn.curious #headPivot { transform: rotate(13deg); }
+#fawn.curious #earL { transform: rotate(-15deg); }
+#fawn.curious #earR { transform: rotate(15deg); }
+
+/* Грусть */
+#fawn.sad #headPivot { transform: rotate(-10deg) translateY(8px); }
+#fawn.sad #earL { transform: rotate(20deg); }
+#fawn.sad #earR { transform: rotate(-18deg); }
+#fawn.sad #tailPivot { transform: rotate(-15deg); }
+
+/* Сон */
+#fawn.sleeping #headPivot { transform: rotate(12deg) translateY(13px); }
+#fawn.sleeping #earL { transform: rotate(15deg); }
+#fawn.sleeping #earR { transform: rotate(-15deg); }
+
+/* Пробуждение */
+#fawn.waking #headPivot { transform: rotate(-6deg) translateY(-8px); }
+#fawn.waking #earL,
+#fawn.waking #earR { transform: rotate(12deg); }
+
+/* Удивление */
+#fawn.surprised #headPivot { transform: translateY(-12px) rotate(2deg); }
+#fawn.surprised #earL { transform: rotate(-15deg); }
+#fawn.surprised #earR { transform: rotate(15deg); }
+
+/* Радость */
+#fawn.happy #rig {
+    animation: joyfulJump 1s ease-in-out 2;
 }
 
-@keyframes legDance {
-    to { transform: rotate(9deg) translateY(-5px); }
+@keyframes joyfulJump {
+    0% { transform: translateY(0); }
+    20% { transform: translateY(8px); }
+    50% { transform: translateY(-35px) rotate(3deg); }
+    70% { transform: translateY(-20px) rotate(-2deg); }
+    100% { transform: translateY(0); }
 }
+
+#fawn.happy #tailPivot {
+    animation: happyTail .3s ease-in-out infinite alternate;
+}
+
+@keyframes happyTail {
+    to { transform: rotate(25deg); }
+}
+
+/* Скачок */
+#fawn.jump #rig {
+    animation: fullJump 1.2s cubic-bezier(.4, 0, .2, 1);
+}
+
+@keyframes fullJump {
+    0% { transform: translateY(0); }
+    15% { transform: translateY(8px); }
+    40% { transform: translateY(-50px); }
+    65% { transform: translateY(-35px); }
+    85% { transform: translateY(5px); }
+    100% { transform: translateY(0); }
+}
+
+#fawn.jump #frontL { animation: jumpFront 1.2s ease-in-out; }
+#fawn.jump #frontR { animation: jumpFront2 1.2s ease-in-out; }
+
+@keyframes jumpFront {
+    0%, 100% { transform: rotate(0); }
+    45% { transform: rotate(-25deg); }
+}
+
+@keyframes jumpFront2 {
+    0%, 100% { transform: rotate(0); }
+    45% { transform: rotate(20deg); }
+}
+
+#fawn.jump #hindL { animation: jumpBack 1.2s ease-in-out; }
+#fawn.jump #hindR { animation: jumpBack2 1.2s ease-in-out; }
+
+@keyframes jumpBack {
+    0%, 100% { transform: rotate(0); }
+    35% { transform: rotate(22deg); }
+}
+
+@keyframes jumpBack2 {
+    0%, 100% { transform: rotate(0); }
+    35% { transform: rotate(-22deg); }
+}
+
+/* Приземление */
+#fawn.landing #bodyPivot {
+    animation: landingBounce .4s ease-out;
+}
+
+@keyframes landingBounce {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.07, .92); }
+    100% { transform: scale(1); }
+}
+
+/* Потягивание */
+#fawn.stretch #headPivot { transform: translateY(-12px) rotate(-8deg); }
+#fawn.stretch #neckPivot { transform: scaleY(1.08); }
+#fawn.stretch #frontL { transform: rotate(-15deg); }
+
+/* Игривость */
+#fawn.playful #tailPivot {
+    animation: playfulTail .25s infinite alternate;
+}
+
+@keyframes playfulTail {
+    to { transform: rotate(35deg); }
+}
+
+/* Сидение */
+#fawn.sitting #rig { transform: translateY(20px); }
+#fawn.sitting #frontL { transform: rotate(-12deg); }
+#fawn.sitting #frontR { transform: rotate(12deg); }
+#fawn.sitting #hindL { transform: rotate(-30deg); }
+#fawn.sitting #hindR { transform: rotate(30deg); }
+
+/* Лежание */
+#fawn.lying #rig { transform: translateY(28px) rotate(-8deg); }
+#fawn.lying #frontL { transform: rotate(35deg); }
+#fawn.lying #frontR { transform: rotate(35deg); }
+#fawn.lying #hindL { transform: rotate(-40deg); }
+#fawn.lying #hindR { transform: rotate(-35deg); }
+#fawn.lying #headPivot { transform: rotate(10deg) translateY(10px); }
+
+/* Умывание */
+#fawn.washing #headPivot {
+    animation: washingHead .6s ease-in-out 4;
+}
+
+@keyframes washingHead {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(15deg) translateY(8px); }
+}
+
+#fawn.washing #frontL {
+    animation: washingLeg .6s ease-in-out 4;
+}
+
+@keyframes washingLeg {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(-35deg) translateY(-12px); }
+}
+
+/* Поглаживание */
+#fawn.petted #headPivot {
+    animation: petMotion 1.5s ease-in-out;
+}
+
+@keyframes petMotion {
+    0% { transform: rotate(0); }
+    30% { transform: rotate(-12deg) translateY(5px); }
+    60% { transform: rotate(6deg); }
+    100% { transform: rotate(0); }
+}
+
+/* Мягкое покачивание */
+#fawn.wiggle #rig {
+    animation: wiggle .8s ease-in-out;
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-4deg); }
+    75% { transform: rotate(4deg); }
+}
+
+/* ==================================
+   ИНТЕРФЕЙС И КАРТОЧКИ
+================================== */
 
 .pet-card,
 .rename-card,
@@ -521,6 +691,10 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
+/* ==================================
+   ДИАЛОГОВОЕ ОБЛАКО
+================================== */
+
 .deer-bubble {
     position: absolute;
     z-index: 6;
@@ -561,10 +735,16 @@ input:focus-visible {
     border-radius: 2px;
 }
 
+/* ==================================
+   ДОСТУПНОСТЬ (Reduced Motion)
+================================== */
+
 @media (prefers-reduced-motion: reduce) {
     .sun, .wave, .deer-scene::before, .deer-scene::after, .grass,
-    #babyDeer, #body, #head, #earLeft, #earRight, #tail, #eyelids {
-        animation: none !important;
+    #fawn * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }
 
