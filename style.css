@@ -92,10 +92,12 @@ h1 {
     position: relative;
     background: linear-gradient(
         to bottom,
-        #c7d9d3 0%,
-        #e3e5d6 45%,
-        #9bb9a8 46%,
-        #577d70 100%
+        #f5cbb0 0%,
+        #f4d5b9 25%,
+        #e9cdb8 43%,
+        #b7cfc2 44%,
+        #8eafa1 62%,
+        #6f9582 100%
     );
     isolation: isolate;
 }
@@ -103,12 +105,26 @@ h1 {
 .sun {
     position: absolute;
     top: 35px;
-    right: 55px;
-    width: 65px;
-    height: 65px;
-    background: #f3e5b9;
+    right: 48px;
+    width: 82px;
+    height: 82px;
+    background: #ffe6ae;
     border-radius: 50%;
-    opacity: 0.9;
+    box-shadow:
+        0 0 25px 12px rgba(255, 224, 169, 0.35),
+        0 0 65px 25px rgba(255, 211, 165, 0.2);
+    animation: sunsetGlow 5s ease-in-out infinite;
+}
+
+@keyframes sunsetGlow {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 25px 12px rgba(255, 224, 169, 0.35);
+    }
+    50% {
+        transform: scale(1.07);
+        box-shadow: 0 0 35px 18px rgba(255, 224, 169, 0.45);
+    }
 }
 
 .sea {
@@ -116,65 +132,171 @@ h1 {
     bottom: 65px;
     width: 100%;
     height: 90px;
-    background: #91b9b4;
+    background: linear-gradient(to bottom, #9fc5bd, #83aaa1);
+    overflow: hidden;
 }
 
 .wave {
     position: absolute;
     width: 200%;
     height: 25px;
-    border-top: 2px solid rgba(255,255,255,0.35);
+    border-top: 2px solid rgba(255, 255, 255, 0.48);
     border-radius: 50%;
-    animation: waves 7s linear infinite;
+    animation: waves 8s ease-in-out infinite alternate;
 }
 
-.wave-one {
-    top: 20px;
-}
-
-.wave-two {
-    top: 50px;
-    animation-duration: 10s;
+.wave-one { top: 18px; }
+.wave-two { 
+    top: 48px; 
+    animation-duration: 11s;
+    animation-direction: alternate-reverse;
 }
 
 @keyframes waves {
-    from { transform: translateX(-20%); }
-    to { transform: translateX(-60%); }
+    from { transform: translateX(-15%); }
+    to { transform: translateX(-45%); }
 }
 
-/* ОЛЕНЁНОК */
+/* Лёгкие облака */
+.deer-scene::before,
+.deer-scene::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    width: 85px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(255, 245, 225, 0.35);
+    filter: blur(7px);
+    animation: clouds 22s linear infinite alternate;
+}
+
+.deer-scene::before {
+    top: 75px;
+    left: 20px;
+}
+
+.deer-scene::after {
+    top: 115px;
+    left: 190px;
+    width: 65px;
+    animation-duration: 28s;
+}
+
+@keyframes clouds {
+    from { transform: translateX(0); }
+    to { transform: translateX(90px); }
+}
+
+/* ==================================
+   ОЛЕНЁНОК-ПЕРСОНАЖ 🦌
+================================== */
 .deer-container {
     position: absolute;
     z-index: 4;
-    bottom: 75px;
+    bottom: 55px;
     left: 50%;
     transform: translateX(-50%);
     text-align: center;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+    width: 140px;
+    animation: deerBreathing 3s ease-in-out infinite;
 }
 
-.deer-emoji {
-    display: inline-block;
-    font-size: 95px;
-    transform-origin: bottom center;
-    animation: breathing 3s ease-in-out infinite;
-    user-select: none;
-    cursor: pointer;
+.deer-svg {
+    width: 140px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 4px 8px rgba(71, 104, 93, 0.25));
+}
+
+@keyframes deerBreathing {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(-4px); }
 }
 
 .deer-name {
     font-size: 14px;
     color: white;
-    margin-top: 5px;
+    margin-top: 2px;
     text-shadow: 0 1px 5px #47685d;
+    font-family: 'Comfortaa', sans-serif;
 }
 
-@keyframes breathing {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-5px); }
+/* ==================================
+   ЭМОЦИИ ОЛЕНЁНКА ❤️
+================================== */
+
+/* По умолчанию: показываем только спокойное состояние */
+.deer-mouth-calm { display: block; }
+.deer-mouth-happy,
+.deer-mouth-sad { display: none; }
+
+.deer-eyes-normal { display: block; }
+.deer-eyes-happy,
+.deer-eyes-sad { display: none; }
+
+.deer-berry { display: none; opacity: 0; transition: opacity 0.3s ease; }
+
+/* Ушки в спокойном состоянии */
+.deer-ear-left { transform-origin: 65px 65px; transform: rotate(0deg); transition: transform 0.4s ease; }
+.deer-ear-right { transform-origin: 135px 65px; transform: rotate(0deg); transition: transform 0.4s ease; }
+
+/* === СЧАСТЬЕ === */
+.deer-container.deer--happy .deer-mouth-calm,
+.deer-container.deer--happy .deer-mouth-sad { display: none; }
+.deer-container.deer--happy .deer-mouth-happy { display: block; }
+
+.deer-container.deer--happy .deer-eyes-normal,
+.deer-container.deer--happy .deer-eyes-sad { display: none; }
+.deer-container.deer--happy .deer-eyes-happy { display: block; }
+
+.deer-container.deer--happy .deer-ear-left { transform: rotate(-15deg); }
+.deer-container.deer--happy .deer-ear-right { transform: rotate(15deg); }
+
+/* === ГРУСТЬ === */
+.deer-container.deer--sad .deer-mouth-calm,
+.deer-container.deer--sad .deer-mouth-happy { display: none; }
+.deer-container.deer--sad .deer-mouth-sad { display: block; }
+
+.deer-container.deer--sad .deer-eyes-normal,
+.deer-container.deer--sad .deer-eyes-happy { display: none; }
+.deer-container.deer--sad .deer-eyes-sad { display: block; }
+
+.deer-container.deer--sad .deer-ear-left { transform: rotate(20deg); }
+.deer-container.deer--sad .deer-ear-right { transform: rotate(-20deg); }
+
+/* === КОРМЛЕНИЕ (с ягодкой) === */
+.deer-container.deer--eating .deer-mouth-calm,
+.deer-container.deer--eating .deer-mouth-sad { display: none; }
+.deer-container.deer--eating .deer-mouth-happy { display: block; }
+
+.deer-container.deer--eating .deer-eyes-normal,
+.deer-container.deer--eating .deer-eyes-sad { display: none; }
+.deer-container.deer--eating .deer-eyes-happy { display: block; }
+
+.deer-container.deer--eating .deer-berry { display: block; opacity: 1; }
+
+.deer-container.deer--eating .deer-ear-left { transform: rotate(-10deg); }
+.deer-container.deer--eating .deer-ear-right { transform: rotate(10deg); }
+
+/* ==================================
+   АНИМАЦИЯ ПРЫЖКА (при поглаживании/кормлении)
+================================== */
+.deer-container.deer--hop {
+    animation: deerHop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+@keyframes deerHop {
+    0% { transform: translateX(-50%) translateY(0) rotate(0) scale(1); }
+    25% { transform: translateX(-50%) translateY(-30px) rotate(-4deg) scale(1.05); }
+    50% { transform: translateX(-50%) translateY(0) rotate(3deg) scale(0.95); }
+    75% { transform: translateX(-50%) translateY(-12px) rotate(-2deg) scale(1.03); }
+    100% { transform: translateX(-50%) translateY(0) rotate(0) scale(1); }
+}
+
+/* Трава */
 .grass {
     position: absolute;
     bottom: 0;
@@ -367,112 +489,8 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
-.deer-emoji.happy-hop {
-    animation: happyHop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@keyframes happyHop {
-    0% { transform: translateY(0) rotate(0) scale(1); }
-    25% { transform: translateY(-35px) rotate(-5deg) scale(1.08); }
-    50% { transform: translateY(0) rotate(4deg) scale(0.94); }
-    75% { transform: translateY(-14px) rotate(-3deg) scale(1.04); }
-    100% { transform: translateY(0) rotate(0) scale(1); }
-}
-
 /* ==================================
-   ЗАКАТНЫЙ ПРИБРЕЖНЫЙ ПЕЙЗАЖ 🌅 (Улучшения)
-================================== */
-.deer-scene {
-    background: linear-gradient(
-        to bottom,
-        #f5cbb0 0%,
-        #f4d5b9 25%,
-        #e9cdb8 43%,
-        #b7cfc2 44%,
-        #8eafa1 62%,
-        #6f9582 100%
-    );
-}
-
-.sun {
-    width: 82px;
-    height: 82px;
-    top: 35px;
-    right: 48px;
-    background: #ffe6ae;
-    box-shadow:
-        0 0 25px 12px rgba(255, 224, 169, 0.35),
-        0 0 65px 25px rgba(255, 211, 165, 0.2);
-    animation: sunsetGlow 5s ease-in-out infinite;
-}
-
-@keyframes sunsetGlow {
-    0%, 100% {
-        transform: scale(1);
-        box-shadow: 0 0 25px 12px rgba(255, 224, 169, 0.35);
-    }
-    50% {
-        transform: scale(1.07);
-        box-shadow: 0 0 35px 18px rgba(255, 224, 169, 0.45);
-    }
-}
-
-.sea {
-    bottom: 65px;
-    height: 90px;
-    background: linear-gradient(to bottom, #9fc5bd, #83aaa1);
-    overflow: hidden;
-}
-
-.wave {
-    border-top: 2px solid rgba(255, 255, 255, 0.48);
-    animation: waves 8s ease-in-out infinite alternate;
-}
-
-.wave-one { top: 18px; }
-.wave-two { 
-    top: 48px; 
-    animation-duration: 11s;
-    animation-direction: alternate-reverse;
-}
-
-@keyframes waves {
-    from { transform: translateX(-15%); }
-    to { transform: translateX(-45%); }
-}
-
-.deer-scene::before,
-.deer-scene::after {
-    content: "";
-    position: absolute;
-    z-index: 1;
-    width: 85px;
-    height: 22px;
-    border-radius: 50%;
-    background: rgba(255, 245, 225, 0.35);
-    filter: blur(7px);
-    animation: clouds 22s linear infinite alternate;
-}
-
-.deer-scene::before {
-    top: 75px;
-    left: 20px;
-}
-
-.deer-scene::after {
-    top: 115px;
-    left: 190px;
-    width: 65px;
-    animation-duration: 28s;
-}
-
-@keyframes clouds {
-    from { transform: translateX(0); }
-    to { transform: translateX(90px); }
-}
-
-/* ==================================
-   ДИАЛОГ ОЛЕНЁНКА 💬 (НОВОЕ)
+   ДИАЛОГ ОЛЕНЁНКА 💬
 ================================== */
 .deer-bubble {
     position: absolute;
@@ -516,7 +534,7 @@ input:focus-visible {
 
 /* Уважение к настройке уменьшения движения */
 @media (prefers-reduced-motion: reduce) {
-    .sun, .wave, .deer-scene::before, .deer-scene::after, .grass, .deer-emoji {
+    .sun, .wave, .deer-scene::before, .deer-scene::after, .grass, .deer-container {
         animation: none !important;
     }
 }
