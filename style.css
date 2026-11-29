@@ -1,0 +1,327 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background: #e8eee7;
+    color: #43594b;
+}
+
+.app {
+    max-width: 500px;
+    min-height: 100vh;
+    margin: auto;
+    background: #f5f5ec;
+    padding-bottom: 90px;
+}
+
+.top-header {
+    padding: 25px 22px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.subtitle {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #8c9d88;
+}
+
+h1 {
+    font-size: 25px;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+.weather {
+    font-size: 27px;
+}
+
+.page {
+    display: none;
+    padding: 10px 20px 30px;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    padding: 15px 5px 20px;
+}
+
+.welcome p {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.welcome span {
+    font-size: 13px;
+    color: #8a9988;
+}
+
+.deer-scene {
+    height: 330px;
+    border-radius: 22px;
+    overflow: hidden;
+    position: relative;
+    background: linear-gradient(
+        to bottom,
+        #c7d9d3 0%,
+        #e3e5d6 45%,
+        #9bb9a8 46%,
+        #577d70 100%
+    );
+}
+
+.sun {
+    position: absolute;
+    top: 35px;
+    right: 55px;
+    width: 65px;
+    height: 65px;
+    background: #f3e5b9;
+    border-radius: 50%;
+    opacity: 0.9;
+}
+
+.sea {
+    position: absolute;
+    bottom: 65px;
+    width: 100%;
+    height: 90px;
+    background: #91b9b4;
+}
+
+.wave {
+    position: absolute;
+    width: 200%;
+    height: 25px;
+    border-top: 2px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    animation: waves 7s linear infinite;
+}
+
+.wave-one {
+    top: 20px;
+}
+
+.wave-two {
+    top: 50px;
+    animation-duration: 10s;
+}
+
+@keyframes waves {
+    from {
+        transform: translateX(-20%);
+    }
+    to {
+        transform: translateX(-60%);
+    }
+}
+
+.deer-container {
+    position: absolute;
+    z-index: 3;
+    bottom: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    cursor: pointer;
+}
+
+.deer-emoji {
+    font-size: 95px;
+    animation: breathing 3s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.deer-name {
+    font-size: 14px;
+    color: white;
+    margin-top: 5px;
+    text-shadow: 0 1px 5px #47685d;
+}
+
+@keyframes breathing {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.grass {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    font-size: 30px;
+    text-align: center;
+    padding: 10px;
+}
+
+.pet-card,
+.rename-card,
+.placeholder {
+    background: #fffefa;
+    border-radius: 18px;
+    padding: 20px;
+    margin-top: 17px;
+}
+
+.pet-card h2 {
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.pet-card p,
+.rename-card p {
+    font-size: 13px;
+    color: #929b8d;
+    margin-top: 8px;
+}
+
+.pet-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.pet-actions button {
+    background: #e5eee3;
+    color: #58725d;
+    padding: 12px;
+    border-radius: 12px;
+    flex: 1;
+    font-size: 13px;
+}
+
+.pet-message {
+    min-height: 20px;
+}
+
+.rename-card h3 {
+    font-size: 16px;
+    font-weight: normal;
+}
+
+.rename-input {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.rename-input input {
+    min-width: 0;
+    flex: 1;
+    border: 1px solid #e1e8dc;
+    background: #fafbf7;
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+}
+
+.rename-input button {
+    background: #dce9dc;
+    padding: 0 18px;
+    border-radius: 10px;
+    color: #49624e;
+}
+
+.page h2 {
+    font-size: 24px;
+    font-weight: normal;
+    margin: 15px 0;
+}
+
+.page > p {
+    color: #899487;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.placeholder {
+    color: #879586;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.shopping-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.shopping-list button {
+    text-align: left;
+    background: #fffefa;
+    color: #526a57;
+    padding: 18px;
+    border-radius: 15px;
+    font-size: 15px;
+}
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 50%;
+transform: translateX(-50%);
+    width: 100%;
+    max-width: 500px;
+    height: 75px;
+    background: rgba(255, 254, 250, 0.97);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid #e7e9df;
+    z-index: 10;
+}
+
+.nav-item {
+    background: none;
+    color: #9aa394;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-item span {
+    font-size: 22px;
+}
+
+.nav-item small {
+    font-size: 10px;
+}
+
+.nav-item.active {
+    color: #55795e;
+}
+
+@media (min-width: 600px) {
+    body {
+        padding: 20px 0;
+    }
+
+    .app {
+        border-radius: 25px;
+        overflow: hidden;
+        min-height: calc(100vh - 40px);
+    }
+
+    .bottom-nav {
+        bottom: 20px;
+        border-radius: 0 0 25px 25px;
+    }
+}
