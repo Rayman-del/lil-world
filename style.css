@@ -24,7 +24,6 @@ body, button, input {
     font-family: 'Nunito Sans', sans-serif;
 }
 
-/* ОСНОВНОЙ КОНТЕЙНЕР */
 .app {
     max-width: 500px;
     min-height: 100vh;
@@ -33,7 +32,6 @@ body, button, input {
     padding-bottom: 90px;
 }
 
-/* ШАПКА */
 .top-header {
     padding: 25px 22px 15px;
     display: flex;
@@ -56,7 +54,6 @@ h1 {
     font-size: 27px;
 }
 
-/* СТРАНИЦЫ */
 .page {
     display: none;
     padding: 10px 20px 30px;
@@ -66,7 +63,6 @@ h1 {
     display: block;
 }
 
-/* ПРИВЕТСТВИЕ */
 .welcome {
     padding: 15px 5px 20px;
 }
@@ -81,11 +77,8 @@ h1 {
     color: #8a9988;
 }
 
-/* ==================================
-   СЦЕНА С ОЛЕНЁНКОМ
-================================== */
 .deer-scene {
-    height: 360px;
+    height: 380px;
     border-radius: 22px;
     overflow: hidden;
     position: relative;
@@ -145,8 +138,8 @@ h1 {
 }
 
 .wave-one { top: 18px; }
-.wave-two { 
-    top: 48px; 
+.wave-two {
+    top: 48px;
     animation-duration: 11s;
     animation-direction: alternate-reverse;
 }
@@ -156,7 +149,6 @@ h1 {
     to { transform: translateX(-45%); }
 }
 
-/* Лёгкие облака */
 .deer-scene::before,
 .deer-scene::after {
     content: "";
@@ -187,115 +179,6 @@ h1 {
     to { transform: translateX(90px); }
 }
 
-/* ==================================
-   БЕМБИ-ОЛЕНЁНОК 🦌
-================================== */
-.deer-container {
-    position: absolute;
-    z-index: 4;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
-    width: 180px;
-    animation: deerBreathing 3s ease-in-out infinite;
-}
-
-.deer-svg {
-    width: 180px;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 6px 10px rgba(71, 104, 93, 0.3));
-}
-
-@keyframes deerBreathing {
-    0%, 100% { transform: translateX(-50%) translateY(0); }
-    50% { transform: translateX(-50%) translateY(-5px); }
-}
-
-.deer-name {
-    font-size: 14px;
-    color: white;
-    margin-top: -5px;
-    text-shadow: 0 1px 5px #47685d;
-    font-family: 'Comfortaa', sans-serif;
-}
-
-/* ==================================
-   ЭМОЦИИ БЕМБИ ❤️
-================================== */
-
-/* По умолчанию: спокойное состояние */
-.deer-mouth-calm { display: block; }
-.deer-mouth-happy,
-.deer-mouth-sad { display: none; }
-
-.deer-eyes-normal { display: block; }
-.deer-eyes-happy,
-.deer-eyes-sad { display: none; }
-
-.deer-berry { display: none; opacity: 0; transition: opacity 0.3s ease; }
-
-/* Ушки спокойные */
-.deer-ear-left { transform-origin: 52px 95px; transform: rotate(0deg); transition: transform 0.4s ease; }
-.deer-ear-right { transform-origin: 148px 95px; transform: rotate(0deg); transition: transform 0.4s ease; }
-
-/* === СЧАСТЬЕ === */
-.deer-container.deer--happy .deer-mouth-calm,
-.deer-container.deer--happy .deer-mouth-sad { display: none; }
-.deer-container.deer--happy .deer-mouth-happy { display: block; }
-
-.deer-container.deer--happy .deer-eyes-normal,
-.deer-container.deer--happy .deer-eyes-sad { display: none; }
-.deer-container.deer--happy .deer-eyes-happy { display: block; }
-
-.deer-container.deer--happy .deer-ear-left { transform: rotate(-20deg); }
-.deer-container.deer--happy .deer-ear-right { transform: rotate(20deg); }
-
-/* === ГРУСТЬ === */
-.deer-container.deer--sad .deer-mouth-calm,
-.deer-container.deer--sad .deer-mouth-happy { display: none; }
-.deer-container.deer--sad .deer-mouth-sad { display: block; }
-
-.deer-container.deer--sad .deer-eyes-normal,
-.deer-container.deer--sad .deer-eyes-happy { display: none; }
-.deer-container.deer--sad .deer-eyes-sad { display: block; }
-
-.deer-container.deer--sad .deer-ear-left { transform: rotate(25deg); }
-.deer-container.deer--sad .deer-ear-right { transform: rotate(-25deg); }
-
-/* === КОРМЛЕНИЕ === */
-.deer-container.deer--eating .deer-mouth-calm,
-.deer-container.deer--eating .deer-mouth-sad { display: none; }
-.deer-container.deer--eating .deer-mouth-happy { display: block; }
-
-.deer-container.deer--eating .deer-eyes-normal,
-.deer-container.deer--eating .deer-eyes-sad { display: none; }
-.deer-container.deer--eating .deer-eyes-happy { display: block; }
-
-.deer-container.deer--eating .deer-berry { display: block; opacity: 1; }
-
-.deer-container.deer--eating .deer-ear-left { transform: rotate(-15deg); }
-.deer-container.deer--eating .deer-ear-right { transform: rotate(15deg); }
-
-/* ==================================
-   АНИМАЦИЯ ПРЫЖКА
-================================== */
-.deer-container.deer--hop {
-    animation: deerHop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both;
-}
-
-@keyframes deerHop {
-    0% { transform: translateX(-50%) translateY(0) rotate(0) scale(1); }
-    25% { transform: translateX(-50%) translateY(-25px) rotate(-3deg) scale(1.05); }
-    50% { transform: translateX(-50%) translateY(0) rotate(2deg) scale(0.95); }
-    75% { transform: translateX(-50%) translateY(-10px) rotate(-1deg) scale(1.02); }
-    100% { transform: translateX(-50%) translateY(0) rotate(0) scale(1); }
-}
-
-/* Трава */
 .grass {
     position: absolute;
     bottom: 0;
@@ -313,9 +196,179 @@ h1 {
     to { transform: rotate(1deg); }
 }
 
-/* ==================================
-   КАРТОЧКИ И ЭЛЕМЕНТЫ УПРАВЛЕНИЯ
-================================== */
+.deer-container {
+    position: absolute;
+    z-index: 4;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+#babyDeer {
+    width: 100%;
+    overflow: visible;
+    transform-origin: center bottom;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.deer-name {
+    font-size: 14px;
+    color: white;
+    margin-top: 2px;
+    text-shadow: 0 1px 5px #47685d;
+    font-family: 'Comfortaa', sans-serif;
+    text-align: center;
+}
+
+#body {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: breathing 3s ease-in-out infinite;
+}
+
+@keyframes breathing {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.025, 1.015); }
+}
+
+#head {
+    transform-box: view-box;
+    transform-origin: 205px 210px;
+    animation: headIdle 4s ease-in-out infinite;
+}
+
+@keyframes headIdle {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+}
+
+#earLeft {
+    transform-box: view-box;
+    transform-origin: 158px 105px;
+    animation: leftEar 3s ease-in-out infinite;
+}
+
+#earRight {
+    transform-box: view-box;
+    transform-origin: 260px 110px;
+    animation: rightEar 3.5s ease-in-out infinite;
+}
+
+@keyframes leftEar {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(-8deg); }
+}
+
+@keyframes rightEar {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(7deg); }
+}
+
+#tail {
+    transform-box: view-box;
+    transform-origin: 280px 285px;
+    animation: tailMove 1.5s ease-in-out infinite;
+}
+
+@keyframes tailMove {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(15deg); }
+}
+
+#eyelids {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: blink 4s infinite;
+}
+
+@keyframes blink {
+    0%, 44%, 48%, 100% { opacity: 0; }
+    45%, 47% { opacity: 1; }
+}
+
+#babyDeer.happy {
+    animation: happyJump .65s ease-in-out 2;
+}
+
+@keyframes happyJump {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-38px) rotate(3deg); }
+}
+
+#babyDeer.happy #earLeft,
+#babyDeer.happy #earRight {
+    animation: happyEars .3s ease-in-out infinite alternate;
+}
+
+@keyframes happyEars {
+    to { transform: rotate(18deg); }
+}
+
+#babyDeer.sad #head {
+    transform: rotate(-9deg);
+}
+
+#babyDeer.sad #earLeft { transform: rotate(20deg); }
+#babyDeer.sad #earRight { transform: rotate(-20deg); }
+#babyDeer.sad #tail { transform: rotate(-25deg); }
+
+#babyDeer.sad #mouth {
+    d: path("M197 190 Q205 181 213 190");
+}
+
+#babyDeer.curious #head {
+    transform: rotate(13deg);
+}
+
+#babyDeer.curious #earLeft { transform: rotate(-20deg); }
+#babyDeer.curious #earRight { transform: rotate(15deg); }
+
+#babyDeer.sleepy #eyelids {
+    opacity: .8;
+    animation: none;
+}
+
+#babyDeer.sleepy #head {
+    animation: sleepyHead 2s ease-in-out infinite;
+}
+
+@keyframes sleepyHead {
+    0%, 100% { transform: rotate(0); }
+    50% { transform: rotate(8deg) translateY(5px); }
+}
+
+#babyDeer.surprised #eyes {
+    transform-box: view-box;
+    transform-origin: center;
+    transform: scale(1.15);
+}
+
+#babyDeer.surprised #earLeft,
+#babyDeer.surprised #earRight {
+    transform: translateY(-10px);
+}
+
+#babyDeer.playful #tail {
+    animation: tailMove .3s infinite;
+}
+
+#babyDeer.playful #frontLegs {
+    animation: legDance .35s ease-in-out infinite alternate;
+}
+
+@keyframes legDance {
+    to { transform: rotate(9deg) translateY(-5px); }
+}
+
 .pet-card,
 .rename-card,
 .placeholder {
@@ -400,13 +453,8 @@ h1 {
     color: #879586;
     line-height: 1.6;
     font-size: 14px;
-    background: #fffefa;
-    border-radius: 18px;
-    padding: 20px;
-    margin-top: 17px;
 }
 
-/* ПОКУПКИ */
 .shopping-list {
     display: grid;
     gap: 12px;
@@ -424,7 +472,6 @@ h1 {
     cursor: pointer;
 }
 
-/* НИЖНЕЕ МЕНЮ */
 .bottom-nav {
     position: fixed;
     bottom: 0;
@@ -452,19 +499,10 @@ h1 {
     cursor: pointer;
 }
 
-.nav-item span {
-    font-size: 22px;
-}
+.nav-item span { font-size: 22px; }
+.nav-item small { font-size: 10px; }
+.nav-item.active { color: #55795e; }
 
-.nav-item small {
-    font-size: 10px;
-}
-
-.nav-item.active {
-    color: #55795e;
-}
-
-/* ИНТЕРАКТИВНОСТЬ */
 button {
     transition: transform 0.2s ease, background 0.2s ease;
 }
@@ -475,9 +513,7 @@ button {
     transform: translateY(-2px);
 }
 
-button:active {
-    transform: scale(0.96);
-}
+button:active { transform: scale(0.96); }
 
 button:focus-visible,
 input:focus-visible {
@@ -485,9 +521,6 @@ input:focus-visible {
     outline-offset: 3px;
 }
 
-/* ==================================
-   ДИАЛОГ ОЛЕНЁНКА 💬
-================================== */
 .deer-bubble {
     position: absolute;
     z-index: 6;
@@ -529,7 +562,8 @@ input:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .sun, .wave, .deer-scene::before, .deer-scene::after, .grass, .deer-container {
+    .sun, .wave, .deer-scene::before, .deer-scene::after, .grass,
+    #babyDeer, #body, #head, #earLeft, #earRight, #tail, #eyelids {
         animation: none !important;
     }
 }
